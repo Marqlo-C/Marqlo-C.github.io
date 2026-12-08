@@ -63,7 +63,7 @@
             <div class="gallery-stage${shots.some((sh) => sh.phones || sh.photo) ? " phones-stage" : ""}">${shots.map((sh, i) => sh.phones
               ? `<div class="slide phones-row${i ? "" : " on"}">${sh.phones.map((src, k) => `<figure class="iphone"><div class="iphone-frame"><img src="${esc(src)}" alt="${esc(name)}: ${esc((sh.captions || [])[k] || sh.label)}" loading="lazy" decoding="async"></div><figcaption>${esc((sh.captions || [])[k] || "")}</figcaption></figure>`).join("")}</div>`
               : sh.photo
-              ? `<figure class="slide photo-slide${i ? "" : " on"}"><img src="${esc(sh.photo)}" alt="${esc(name)}: ${esc(sh.caption || sh.label)}" loading="lazy" decoding="async"></figure>`
+              ? `<figure class="slide photo-slide${sh.headline ? " has-copy" : ""}${i ? "" : " on"}"><img src="${esc(sh.photo)}" alt="${esc(name)}: ${esc(sh.caption || sh.label)}" loading="lazy" decoding="async">${sh.headline ? `<figcaption class="photo-copy"><h4>${esc(sh.headline[0])}<br><span>${esc(sh.headline[1])}</span></h4>${(sh.icons || []).length ? `<div class="photo-icons">${sh.icons.map((src) => `<img src="${esc(src)}" alt="" loading="lazy">`).join("")}</div>` : ""}<p>${esc(sh.tagline || "")}</p></figcaption>` : ""}</figure>`
               : `<img class="slide${i ? "" : " on"}" src="${esc(sh.src)}" alt="${esc(name)}: ${esc(sh.label)}" loading="lazy" decoding="async">`).join("")}</div>
             <div class="gallery-tabs" role="tablist">${shots.map((sh, i) => `<button type="button" role="tab" aria-selected="${!i}" data-i="${i}">${esc(sh.label)}</button>`).join("")}</div>
           </div>
