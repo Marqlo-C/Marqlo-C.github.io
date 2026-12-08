@@ -29,6 +29,7 @@
   <main id="top">
     <!-- HERO -->
     <section class="hero container">
+      <div class="hero-copy">
       <a class="strip" href="#timeline">
         <span class="strip-tag">Open</span>
         Internships &amp; new grad SWE roles · AI + Cloud/DevOps →
@@ -39,9 +40,13 @@
         <a class="btn btn-primary" href="#projects">See my work</a>
         <a class="btn btn-ghost resume-link" href="#" target="_blank" rel="noopener">Résumé ↓</a>
       </div>
+      </div>
 
+      <div class="shot-stage">
+      <div class="shot-glow" aria-hidden="true"></div>
+      <div class="shot" id="hero-shot">
       <div class="window hero-window">
-        <div class="window-bar">
+        <div class="window-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="window-title">marq@davis · ~/portfolio · whoami</span>
           <span class="window-badge">Sacramento / Bay Area</span>
         </div>
@@ -53,7 +58,7 @@
             <a class="rail-item" href="#stack"><span>stack.json</span><span class="rail-meta">3</span></a>
             <a class="rail-item" href="#timeline"><span>experience.log</span><span class="rail-meta">7</span></a>
             <div class="rail-label">Status</div>
-            <div class="rail-item"><span><i class="dot ok"></i>Job search</span><span class="rail-meta">Active</span></div>
+            <div class="rail-item"><span><i class="dot ok pulse"></i>Job search</span><span class="rail-meta">Active</span></div>
             <div class="rail-item"><span><i class="dot"></i>CalHacks 2026</span><span class="rail-meta">Soon</span></div>
           </aside>
           <div class="app-main">
@@ -65,29 +70,27 @@
                 <p class="muted">B.S. Computer Science, UC Davis · ex-US Navy CTN · ex-Spectrum Enterprise</p>
               </div>
             </div>
-            <pre class="term"><span class="faint">$</span> cat focus.txt
-<span class="accent">→</span> software engineering   APIs, systems design, testing
-<span class="accent">→</span> ai tooling             safe interfaces, scoped permissions, MCP
-<span class="accent">→</span> cloud &amp; devops         CI/CD, containers, kubernetes
-<span class="faint">$</span> <span class="caret"></span></pre>
+            <pre class="term"><span class="ln"><span class="faint">$</span> cat focus.txt</span><span class="ln"><span class="accent">→</span> software engineering   APIs, systems design, testing</span><span class="ln"><span class="accent">→</span> ai tooling             safe interfaces, scoped permissions, MCP</span><span class="ln"><span class="accent">→</span> cloud &amp; devops         CI/CD, containers, kubernetes</span><span class="ln"><span class="faint">$</span> <span class="caret"></span></span></pre>
           </div>
         </div>
+      </div>
+      </div>
       </div>
     </section>
 
     <!-- STATS -->
     <section class="container section stats">
-      <article class="stat-card">
+      <article class="stat-card reveal">
         <div class="eyebrow">Education</div>
         <div class="stat-value">4+ years</div>
         <p>Computer science, from community college 4.0 GPA to a UC Davis senior.</p>
       </article>
-      <article class="stat-card">
+      <article class="stat-card reveal">
         <div class="eyebrow">Building</div>
         <div class="stat-value">10+ projects</div>
         <p>Hackathons, research tooling, games, and AI agents.</p>
       </article>
-      <article class="stat-card">
+      <article class="stat-card reveal">
         <div class="eyebrow">Industry</div>
         <div class="stat-value">10+ years</div>
         <p>Navy network defense and enterprise telecom sales.</p>
@@ -96,12 +99,12 @@
 
     <!-- ABOUT -->
     <section class="container section split" id="about">
-      <div class="section-head">
+      <div class="reveal section-head">
         <div class="eyebrow accent">About</div>
         <h2>Good software should exist for every case.</h2>
       </div>
-      <div class="window">
-        <div class="window-bar"><span class="window-title">README.md</span></div>
+      <div class="window reveal">
+        <div class="window-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title">README.md</span></div>
         <div class="window-body window-pad prose">
           <p>I spent most of my early career in enterprise tech sales and before that the Navy, getting decently skilled at digesting what people actually need while lacking any ability to build it myself. That gap bugged me enough to return to school. Now, 4 years later, I’m a senior at UC Davis completing my CompSci degree.</p>
           <p>Sales taught me that people don’t actually care about bells, whistles, and fancy doodads. Most users want a tool that simplifies their workflow and is easy enough for even their least tech-savvy coworker to pick up in a few days. It also taught me how to work with disagreeable people and calmly find a solution that works for everyone.</p>
@@ -113,24 +116,24 @@
 
     <!-- FOCUS -->
     <section class="container section">
-      <div class="section-head center">
+      <div class="reveal section-head center">
         <div class="eyebrow accent">Focus</div>
         <h2>Where I invest curiosity and time.</h2>
       </div>
       <div class="grid three">
-        <article class="card">
+        <article class="card reveal">
           <div class="eyebrow accent">01 · Engineering</div>
           <h3>Readable, simple software</h3>
           <p>Figure out who the problem actually affects, solve it simply, then clean it up. Code someone else can modify without tracking me down.</p>
           <a class="more" href="#projects">See projects →</a>
         </article>
-        <article class="card">
+        <article class="card reveal">
           <div class="eyebrow accent">02 · AI</div>
           <h3>Safe interfaces for agents</h3>
           <p>Scoped permissions, audit trails, distributed-systems discipline applied to AI. And: if AI replaces juniors, who trains the seniors of 2040?</p>
           <a class="more" href="#stack">See stack →</a>
         </article>
-        <article class="card">
+        <article class="card reveal">
           <div class="eyebrow accent">03 · Cloud &amp; DevOps</div>
           <h3>How software runs for real</h3>
           <p>Actively learning CI/CD, containerization and Kubernetes — the infrastructure that makes software work in the real world.</p>
@@ -142,7 +145,7 @@
     <!-- PROJECTS -->
     <section class="band" id="projects">
       <div class="container section">
-        <div class="section-head center">
+        <div class="reveal section-head center">
           <div class="eyebrow accent">Projects</div>
           <h2>Selected builds.</h2>
         </div>
@@ -155,13 +158,13 @@
 
     <!-- STACK -->
     <section class="container section split" id="stack">
-      <div class="section-head">
+      <div class="reveal section-head">
         <div class="eyebrow accent">Stack</div>
         <h2>Tools I reach for most.</h2>
         <p class="muted">Languages, frameworks and platforms I’ve shipped with.</p>
       </div>
-      <div class="window">
-        <div class="window-bar"><span class="window-title">stack.json</span></div>
+      <div class="window reveal">
+        <div class="window-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title">stack.json</span></div>
         <pre class="window-body window-pad code">{
   <span class="k">"languages"</span>: [<span class="s">"Python"</span>, <span class="s">"C++"</span>, <span class="s">"C"</span>, <span class="s">"TypeScript"</span>, <span class="s">"JavaScript"</span>,
                 <span class="s">"SQL"</span>, <span class="s">"Java"</span>, <span class="s">"Go"</span>, <span class="s">"GDScript"</span>],
@@ -177,7 +180,7 @@
     <!-- TIMELINE -->
     <section class="band" id="timeline">
       <div class="container section">
-        <div class="section-head center">
+        <div class="reveal section-head center">
           <div class="eyebrow accent">Experience</div>
           <h2>The long road.</h2>
         </div>
@@ -197,6 +200,10 @@
       </div>
     </section>
   </main>
+
+  <nav class="bottom-nav" aria-label="Sections">
+    <a href="#about">About</a><a href="#projects">Work</a><a href="#stack">Stack</a><a href="#contact">Contact</a>
+  </nav>
 
   <footer class="footer container">
     <span>© Marq Lott</span>
