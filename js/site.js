@@ -57,10 +57,10 @@
       <article class="window project featured reveal${p.browser ? " browser" : ""}">
         <div class="window-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>${p.browser
           ? `<span class="browser-tab">${p.favicon ? `<img class="tab-fav" src="${esc(p.favicon)}" alt="" aria-hidden="true">` : `<i class="tab-fav" aria-hidden="true"></i>`}${esc(name)}<span class="tab-x" aria-hidden="true">×</span></span><span class="tab-new" aria-hidden="true">+</span></div>
-        <div class="browser-toolbar"><span class="browser-nav" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg><svg viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.5-3.5M13 2.5V5h-2.5"/></svg></span><span class="url-bar"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg><span><b>https://</b>${esc(p.windowTitle)}</span></span><span class="browser-nav" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2.5l1.6 3.4 3.7.5-2.7 2.6.7 3.7L8 11l-3.3 1.7.7-3.7L2.7 6.4l3.7-.5z"/></svg><svg viewBox="0 0 16 16"><circle cx="3.5" cy="8" r=".6"/><circle cx="8" cy="8" r=".6"/><circle cx="12.5" cy="8" r=".6"/></svg></span></div>`
+        <div class="browser-toolbar"><span class="browser-nav" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg><svg viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.5-3.5M13 2.5V5h-2.5"/></svg></span><span class="url-bar"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg><span><b>https://</b>${esc(p.windowTitle)}<i class="url-path">${esc((p.shots && p.shots[0] && p.shots[0].path) || "")}</i></span></span><span class="browser-nav" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2.5l1.6 3.4 3.7.5-2.7 2.6.7 3.7L8 11l-3.3 1.7.7-3.7L2.7 6.4l3.7-.5z"/></svg><svg viewBox="0 0 16 16"><circle cx="3.5" cy="8" r=".6"/><circle cx="8" cy="8" r=".6"/><circle cx="12.5" cy="8" r=".6"/></svg></span></div>`
           : `<span class="window-title">${esc(p.windowTitle || slug(p.link, p.title))}</span></div>`}
         <div class="featured-body">
-          <div class="gallery">
+          <div class="gallery"${shots.some((sh) => sh.path) ? ` data-paths='${esc(JSON.stringify(shots.map((sh) => sh.path || "")))}'` : ""}>
             <div class="gallery-stage${shots.some((sh) => sh.phones || sh.photo) ? " phones-stage" : ""}">${shots.map((sh, i) => sh.phones
               ? `<div class="slide phones-row${i ? "" : " on"}">${sh.phones.map((src, k) => `<figure class="iphone"><div class="iphone-frame"><img src="${esc(src)}" alt="${esc(name)}: ${esc((sh.captions || [])[k] || sh.label)}" loading="lazy" decoding="async"></div><figcaption>${esc((sh.captions || [])[k] || "")}</figcaption></figure>`).join("")}</div>`
               : sh.photo
@@ -107,6 +107,8 @@
     const show = (g, i) => {
       if (g.dataset.on === String(i)) return; g.dataset.on = i;
       g.querySelectorAll(".gallery-stage > .slide").forEach((im, k) => im.classList.toggle("on", k === i));
+      const up = g.closest(".window") && g.closest(".window").querySelector(".url-path");
+      if (up && g.dataset.paths) up.textContent = JSON.parse(g.dataset.paths)[i] || "";
       fitStage(g);
       g.querySelectorAll(".gallery-tabs button").forEach((t, k) => t.setAttribute("aria-selected", k === i));
     };
