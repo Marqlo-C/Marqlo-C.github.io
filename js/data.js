@@ -129,7 +129,7 @@
       date: "Nov 2026 to now",
       role: "AI Evaluator & Trainer",
       place: "DataAnnotation · Remote",
-      blurb: "Audit frontier LLM code and reasoning across Python and SQL against strict rubrics, catching silent logic defects, syntax errors, complexity regressions and missed edge cases before they reach post-training data. I isolate recurring failure modes and write root-cause breakdowns with concrete recommendations, and I stress-test multi-step solutions for flawed assumptions and incomplete boundary coverage."
+      blurb: "Audit frontier LLM code and reasoning across Python and SQL against strict rubrics, catching silent logic defects, syntax errors, complexity regressions and missed edge cases before they reach post-training data. I isolate recurring failure modes and write root-cause breakdowns with concrete recommendations, and I stress-test multi-step solutions for flawed assumptions and incomplete boundary coverage. Since Sep 2026 I’ve also been an LLM Evaluation Specialist in the Handshake AI Fellowship, grading multi-turn responses for reasoning, factual accuracy and hallucinations."
     },
     {
       date: "Jun 2025 to May 2026",
