@@ -337,7 +337,8 @@ img.tab-fav { background: none; }
 .browser-nav svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .url-bar { flex: 1; display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 14px; border-radius: 14px;
   background: rgba(0,0,0,.28); box-shadow: inset 0 0 0 1px rgba(255,255,255,.05); font: 400 12.5px/1 var(--sans, system-ui); color: var(--ink); }
-.url-bar > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.url-bar > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; line-height: 1.5; }
+.url-bar .url-path { opacity: .6; font-style: normal; }
 .url-bar b { font-weight: 400; opacity: .45; }
 @media (max-width: 640px) { .url-bar b { display: none; } .url-bar { min-width: 0; } }
 .url-bar svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.5; opacity: .7; }
