@@ -25,6 +25,7 @@
         { src: img("mailpilot-radar.webp"), label: "Job Radar" },
         { src: img("mailpilot-studio.webp"), label: "Résumé & Draft Studio" },
         { src: img("mailpilot-subscriptions.webp"), label: "Subscriptions" },
+        { src: img("mailpilot-snapshot.webp"), label: "Inbox snapshots" },
         { src: img("mailpilot-ollama.webp"), label: "Local Ollama bridge" },
       ],
     },
