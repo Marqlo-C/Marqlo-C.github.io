@@ -1,0 +1,162 @@
+// Renders data-backed sections (projects as mock windows, timeline) and wires links.
+(() => {
+  const RESUME_URL = "https://drive.google.com/file/d/1AjHKk8N1BsOhRN4VJ01PRoxdg6Pltoui/view?usp=sharing";
+  document.querySelectorAll(".resume-link").forEach((a) => (a.href = RESUME_URL));
+
+  const { projects = [], experiences = [] } = window.SiteData || {};
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const slug = (url, title) => {
+    const m = url && url.match(/github\.com\/([^/]+\/[^/?#]+)/);
+    return m ? m[1] : title.split(/\s+[—|]\s+/)[0];
+  };
+
+  // Scroll reveal: elements rise in as they enter the viewport.
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const io = "IntersectionObserver" in window && !reduce
+    ? new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      }), { rootMargin: "0px 0px -8% 0px", threshold: 0.08 })
+    : null;
+  function observe(root = document) {
+    root.querySelectorAll(".reveal:not(.in)").forEach((el, i) => {
+      if (!io) return el.classList.add("in");
+      el.style.transitionDelay = `${(i % 3) * 0.08}s`;
+      io.observe(el);
+    });
+  }
+  document.documentElement.classList.add("js");
+
+  const grid = document.getElementById("project-grid");
+  const toggle = document.getElementById("project-toggle");
+  const countEl = document.getElementById("project-count");
+  if (countEl) countEl.textContent = projects.length;
+  const expEl = document.getElementById("exp-count");
+  if (expEl) expEl.textContent = experiences.length;
+  let showAll = false;
+
+  const linkRow = (p) => [
+    p.liveLink && `<a href="${esc(p.liveLink)}" target="_blank" rel="noopener">Live site ↗</a>`,
+    p.link && `<a href="${esc(p.link)}" target="_blank" rel="noopener">View project →</a>`,
+    ...(p.extraLinks || []).map((l) => `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} ↓</a>`)
+  ].filter(Boolean).join("");
+
+  // Size a screenshot stage to the visible image so nothing is cropped or letterboxed.
+  function fitStage(g) {
+    const st = g.querySelector(".gallery-stage:not(.phones-stage)"); if (!st) return;
+    const im = st.querySelector("img.slide.on"); if (!im) return;
+    const set = () => im.naturalWidth && (st.style.aspectRatio = im.naturalWidth + " / " + im.naturalHeight);
+    im.complete ? set() : im.addEventListener("load", set, { once: true });
+  }
+
+  // Featured project: a large window with a screenshot gallery and highlights.
+  function featuredCard(p, idx) {
+    const [name, sub] = p.title.split(/\s+[—|]\s+/);
+    const shots = p.shots || [];
+    return `
+      <article class="window project featured reveal${p.browser ? " browser" : ""}">
+        <div class="window-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>${p.browser
+          ? `<span class="browser-tab">${p.favicon ? `<img class="tab-fav" src="${esc(p.favicon)}" alt="" aria-hidden="true">` : `<i class="tab-fav" aria-hidden="true"></i>`}${esc(name)}<span class="tab-x" aria-hidden="true">×</span></span><span class="tab-new" aria-hidden="true">+</span></div>
+        <div class="browser-toolbar"><span class="browser-nav" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg><svg viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.5-3.5M13 2.5V5h-2.5"/></svg></span><span class="url-bar"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg><span><b>https://</b>${esc(p.windowTitle)}</span></span><span class="browser-nav" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2.5l1.6 3.4 3.7.5-2.7 2.6.7 3.7L8 11l-3.3 1.7.7-3.7L2.7 6.4l3.7-.5z"/></svg><svg viewBox="0 0 16 16"><circle cx="3.5" cy="8" r=".6"/><circle cx="8" cy="8" r=".6"/><circle cx="12.5" cy="8" r=".6"/></svg></span></div>`
+          : `<span class="window-title">${esc(p.windowTitle || slug(p.link, p.title))}</span></div>`}
+        <div class="featured-body">
+          <div class="gallery">
+            <div class="gallery-stage${shots.some((sh) => sh.phones || sh.photo) ? " phones-stage" : ""}">${shots.map((sh, i) => sh.phones
+              ? `<div class="slide phones-row${i ? "" : " on"}">${sh.phones.map((src, k) => `<figure class="iphone"><div class="iphone-frame"><img src="${esc(src)}" alt="${esc(name)}: ${esc((sh.captions || [])[k] || sh.label)}" loading="lazy" decoding="async"></div><figcaption>${esc((sh.captions || [])[k] || "")}</figcaption></figure>`).join("")}</div>`
+              : sh.photo
+              ? `<figure class="slide photo-slide${sh.headline ? " has-copy" : ""}${i ? "" : " on"}"><img src="${esc(sh.photo)}" alt="${esc(name)}: ${esc(sh.caption || sh.label)}" loading="lazy" decoding="async">${sh.headline ? `<figcaption class="photo-copy"><h4>${esc(sh.headline[0])}<br><span>${esc(sh.headline[1])}</span></h4>${(sh.icons || []).length ? `<div class="photo-icons">${sh.icons.map((src) => `<img src="${esc(src)}" alt="" loading="lazy">`).join("")}</div>` : ""}<p>${esc(sh.tagline || "")}<span class="sos-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"/><path d="M21 12h1"/><path d="M18.5 4.5 18 5"/><path d="M2 12h1"/><path d="M12 2v1"/><path d="m4.929 4.929.707.707"/><path d="M12 12v6"/></svg></span></p></figcaption>` : ""}</figure>`
+              : `<img class="slide${i ? "" : " on"}" src="${esc(sh.src)}" alt="${esc(name)}: ${esc(sh.label)}" loading="lazy" decoding="async">`).join("")}</div>
+            <div class="gallery-tabs" role="tablist">${shots.map((sh, i) => `<button type="button" role="tab" aria-selected="${!i}" data-i="${i}">${esc(sh.label)}</button>`).join("")}</div>
+          </div>
+          <div class="featured-copy">
+            <div class="fc-main">
+              <div class="eyebrow accent">Featured · ${esc(sub || "")}</div>
+              <h3>${esc(name)}</h3>
+              <p>${esc(p.summary)}</p>
+              <div class="tags">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+              <div class="links">${linkRow(p)}</div>
+            </div>
+            <ul class="highlights">${(p.highlights || []).map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
+          </div>
+        </div>
+      </article>`;
+  }
+
+  function projectCard(p) {
+    const [name, sub] = p.title.split(/\s+[—|]\s+/);
+    const links = linkRow(p);
+    return `
+        <article class="window project reveal">
+          <div class="window-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title">${esc(slug(p.link, p.title))}</span>
+            ${p.link ? "" : '<span class="window-badge">private</span>'}</div>
+          <div class="window-body window-pad">
+            <div class="eyebrow accent">${esc(sub || p.tags[0])}</div>
+            <h3>${esc(name)}</h3>
+            <p>${esc(p.summary)}</p>
+            <div class="tags">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+            ${links ? `<div class="links">${links}</div>` : ""}
+          </div>
+        </article>`;
+  }
+
+  const featured = projects.filter((p) => p.featured), rest = projects.filter((p) => !p.featured);
+  const featuredRoot = document.getElementById("featured-projects");
+  if (featuredRoot) {
+    featuredRoot.innerHTML = featured.map(featuredCard).join("");
+    featuredRoot.querySelectorAll(".gallery").forEach(fitStage);
+    featuredRoot.addEventListener("click", (e) => {
+      const b = e.target.closest(".gallery-tabs button"); if (!b) return;
+      const g = b.closest(".gallery"), i = +b.dataset.i;
+      g.querySelectorAll(".gallery-stage > .slide").forEach((im, k) => im.classList.toggle("on", k === i));
+      fitStage(g);
+      g.querySelectorAll(".gallery-tabs button").forEach((t, k) => t.setAttribute("aria-selected", k === i));
+    });
+  }
+
+  function renderProjects() {
+    const list = showAll ? rest : rest.slice(0, 4);
+    grid.innerHTML = list.map(projectCard).join("");
+    observe(grid);
+    toggle.textContent = showAll ? "Show fewer" : `View ${rest.length} more projects`;
+    toggle.setAttribute("aria-expanded", showAll);
+  }
+  if (grid) {
+    renderProjects();
+    toggle.addEventListener("click", () => { showAll = !showAll; renderProjects(); });
+  }
+
+  const tl = document.getElementById("timeline-list");
+  if (tl) {
+    tl.innerHTML = experiences.map((e) => `
+      <li class="tl-item reveal">
+        <div class="eyebrow">${esc(e.date)}</div>
+        <h3>${esc(e.role)}</h3>
+        <div class="tl-place">${esc(e.place)}</div>
+        <p>${esc(e.blurb)}</p>
+      </li>`).join("");
+  }
+
+  observe();
+
+  // Hero window: tilted back 14deg on load, flattens over the first ~60% of a screen of scroll.
+  const shot = document.getElementById("hero-shot");
+  if (shot && !reduce) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const t = window.innerWidth < 760 ? 0 : Math.max(0, Math.min(1, 1 - window.scrollY / (window.innerHeight * 0.6)));
+      shot.style.setProperty("--tilt", t.toFixed(3));
+      // Drop the transform entirely when flat so the window renders at full resolution.
+      shot.classList.toggle("flat", t === 0);
+    };
+    const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener("scroll", req, { passive: true });
+    window.addEventListener("resize", req);
+    update();
+  }
+
+  // Hero sidebar doubles as tabs on phones: highlight the tapped item.
+  document.querySelectorAll(".app-rail a.rail-item").forEach((a) =>
+    a.addEventListener("click", () => {
+      document.querySelectorAll(".app-rail a.rail-item").forEach((b) => b.classList.toggle("active", b === a));
+    }));
+})();
