@@ -282,10 +282,10 @@ main { position: relative; isolation: isolate; }
 .featured-list { display: grid; gap: 28px; margin-bottom: 28px; }
 .project.featured .featured-body { display: grid; grid-template-columns: 1fr; }
 .gallery { border-bottom: 1px solid var(--line-faint); background: var(--card-2); display: flex; flex-direction: column; }
-.gallery-stage { position: relative; aspect-ratio: 2000 / 1048; overflow: hidden; background: #e9e6e3; }
+.gallery-stage { position: relative; aspect-ratio: 2000 / 1048; transition: aspect-ratio .3s ease; overflow: hidden; background: #e9e6e3; }
 .gallery-stage > .slide { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s .35s; }
 .gallery-stage > .slide.on { opacity: 1; visibility: visible; transition: opacity .35s ease; }
-.gallery-stage > img.slide { object-fit: cover; object-position: top center; }
+.gallery-stage > img.slide { object-fit: contain; }
 .phones-stage { --ph: clamp(360px, 36vw, 500px); aspect-ratio: auto; height: calc(var(--ph) + 96px); background: radial-gradient(120% 90% at 50% 0%, #f4f1ea, #e2ddd2); }
 .photo-slide { margin: 0; padding: 0; background: #c98088; }
 .photo-slide img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }

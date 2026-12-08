@@ -40,6 +40,14 @@
     ...(p.extraLinks || []).map((l) => `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} ↓</a>`)
   ].filter(Boolean).join("");
 
+  // Size a screenshot stage to the visible image so nothing is cropped or letterboxed.
+  function fitStage(g) {
+    const st = g.querySelector(".gallery-stage:not(.phones-stage)"); if (!st) return;
+    const im = st.querySelector("img.slide.on"); if (!im) return;
+    const set = () => im.naturalWidth && (st.style.aspectRatio = im.naturalWidth + " / " + im.naturalHeight);
+    im.complete ? set() : im.addEventListener("load", set, { once: true });
+  }
+
   // Featured project: a large window with a screenshot gallery and highlights.
   function featuredCard(p, idx) {
     const [name, sub] = p.title.split(/\s+[—|]\s+/);
@@ -94,10 +102,12 @@
   const featuredRoot = document.getElementById("featured-projects");
   if (featuredRoot) {
     featuredRoot.innerHTML = featured.map(featuredCard).join("");
+    featuredRoot.querySelectorAll(".gallery").forEach(fitStage);
     featuredRoot.addEventListener("click", (e) => {
       const b = e.target.closest(".gallery-tabs button"); if (!b) return;
       const g = b.closest(".gallery"), i = +b.dataset.i;
       g.querySelectorAll(".gallery-stage > .slide").forEach((im, k) => im.classList.toggle("on", k === i));
+      fitStage(g);
       g.querySelectorAll(".gallery-tabs button").forEach((t, k) => t.setAttribute("aria-selected", k === i));
     });
   }
