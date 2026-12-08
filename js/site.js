@@ -45,12 +45,16 @@
     const [name, sub] = p.title.split(/\s+[—|]\s+/);
     const shots = p.shots || [];
     return `
-      <article class="window project featured reveal">
-        <div class="window-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title">${esc(p.windowTitle || slug(p.link, p.title))}</span></div>
+      <article class="window project featured reveal${p.browser ? " browser" : ""}">
+        <div class="window-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>${p.browser
+          ? `<span class="browser-nav" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span><span class="url-bar"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>${esc(p.windowTitle)}</span><span class="browser-nav" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.5-3.5M13 2.5V5h-2.5"/></svg></span>`
+          : `<span class="window-title">${esc(p.windowTitle || slug(p.link, p.title))}</span>`}</div>
         <div class="featured-body">
           <div class="gallery">
-            <div class="gallery-stage${shots.some((sh) => sh.phones) ? " phones-stage" : ""}">${shots.map((sh, i) => sh.phones
+            <div class="gallery-stage${shots.some((sh) => sh.phones || sh.photo) ? " phones-stage" : ""}">${shots.map((sh, i) => sh.phones
               ? `<div class="slide phones-row${i ? "" : " on"}">${sh.phones.map((src, k) => `<figure class="iphone"><div class="iphone-frame"><img src="${esc(src)}" alt="${esc(name)}: ${esc((sh.captions || [])[k] || sh.label)}" loading="lazy" decoding="async"></div><figcaption>${esc((sh.captions || [])[k] || "")}</figcaption></figure>`).join("")}</div>`
+              : sh.photo
+              ? `<figure class="slide photo-slide${i ? "" : " on"}"><img src="${esc(sh.photo)}" alt="${esc(name)}: ${esc(sh.caption || sh.label)}" loading="lazy" decoding="async"></figure>`
               : `<img class="slide${i ? "" : " on"}" src="${esc(sh.src)}" alt="${esc(name)}: ${esc(sh.label)}" loading="lazy" decoding="async">`).join("")}</div>
             <div class="gallery-tabs" role="tablist">${shots.map((sh, i) => `<button type="button" role="tab" aria-selected="${!i}" data-i="${i}">${esc(sh.label)}</button>`).join("")}</div>
           </div>
