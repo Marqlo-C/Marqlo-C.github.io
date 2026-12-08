@@ -101,14 +101,37 @@
   const featured = projects.filter((p) => p.featured), rest = projects.filter((p) => !p.featured);
   const featuredRoot = document.getElementById("featured-projects");
   if (featuredRoot) {
-    featuredRoot.innerHTML = featured.map(featuredCard).join("");
+    featuredRoot.innerHTML = featured.map((p, i) => `<div class="feat-scroll" style="--steps:${(p.shots || []).length || 1}">${featuredCard(p, i)}</div>`).join("");
     featuredRoot.querySelectorAll(".gallery").forEach(fitStage);
-    featuredRoot.addEventListener("click", (e) => {
-      const b = e.target.closest(".gallery-tabs button"); if (!b) return;
-      const g = b.closest(".gallery"), i = +b.dataset.i;
+    const show = (g, i) => {
+      if (g.dataset.on === String(i)) return; g.dataset.on = i;
       g.querySelectorAll(".gallery-stage > .slide").forEach((im, k) => im.classList.toggle("on", k === i));
       fitStage(g);
       g.querySelectorAll(".gallery-tabs button").forEach((t, k) => t.setAttribute("aria-selected", k === i));
+    };
+    // Scroll-driven walkthrough (desktop, motion allowed): each featured window pins while
+    // normal scrolling steps through its views, like reasonos.com's product film.
+    const pinMQ = matchMedia("(min-width: 1101px) and (prefers-reduced-motion: no-preference)");
+    const blocks = [...featuredRoot.querySelectorAll(".feat-scroll")];
+    const progress = (el) => { const r = el.getBoundingClientRect(), span = r.height - innerHeight; return span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0; };
+    const onScroll = () => {
+      if (!pinMQ.matches) return;
+      blocks.forEach((el) => {
+        const g = el.querySelector(".gallery"), n = g.querySelectorAll(".gallery-tabs button").length, pr = progress(el);
+        show(g, Math.min(n - 1, Math.floor(pr * n)));
+        g.style.setProperty("--progress", pr.toFixed(4));
+      });
+    };
+    addEventListener("scroll", () => requestAnimationFrame(onScroll), { passive: true });
+    addEventListener("resize", onScroll); onScroll();
+    featuredRoot.addEventListener("click", (e) => {
+      const b = e.target.closest(".gallery-tabs button"); if (!b) return;
+      const g = b.closest(".gallery"), i = +b.dataset.i, el = b.closest(".feat-scroll");
+      if (pinMQ.matches && el) {
+        // Jump the page to the middle of that view's scroll segment instead of fighting the scroll position.
+        const n = g.querySelectorAll(".gallery-tabs button").length, span = el.offsetHeight - innerHeight;
+        scrollTo({ top: el.getBoundingClientRect().top + scrollY + span * (i + .5) / n, behavior: "smooth" });
+      } else show(g, i);
     });
   }
 

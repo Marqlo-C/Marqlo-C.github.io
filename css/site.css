@@ -277,7 +277,7 @@ main { position: relative; isolation: isolate; }
   mask-composite: intersect; }
 @media (max-width: 1100px) { .sky { display: none; } }
 @media (min-width: 1101px) { .hero h1 { font-size: clamp(44px, 5.2vw, 80px); } .hero .lede { max-width: 560px; } }
-.band { position: relative; isolation: isolate; overflow: hidden; }
+.band { position: relative; isolation: isolate; overflow: hidden; overflow: clip; }
 .band-sky canvas { --birds-weight: 1; }
 /* Narrower edge fade so larger flocks keep their shape; room for the band monograms. */
 .sky canvas {
@@ -358,4 +358,12 @@ img.tab-fav { background: none; }
 .featured-copy .links { flex-wrap: wrap; row-gap: 8px; }
 @media (max-width: 1000px) {
   .featured-copy { grid-template-columns: 1fr; padding: 22px; }
+}
+
+/* Scroll-driven featured walkthrough: the window pins while scrolling steps through its views. */
+@media (min-width: 1101px) and (prefers-reduced-motion: no-preference) {
+  .feat-scroll { height: calc(100vh + (var(--steps) - 1) * 65vh); }
+  .feat-scroll > .project.featured { position: sticky; top: 76px; }
+  .feat-scroll .gallery-tabs { position: relative; }
+  .feat-scroll .gallery-tabs::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; width: calc(var(--progress, 0) * 100%); background: var(--accent); transition: width .1s linear; }
 }
