@@ -38,11 +38,11 @@
       tags: ["Next.js", "Node.js", "Socket.io", "MongoDB Atlas", "OpenRouter", "Mapbox GL", "JWT", "PWA"],
       liveLink: "https://safehavenone.onrender.com",
       link: "https://github.com/Marqlo-C/SafeHaven",
-      windowTitle: "safehavenone.onrender.com",
+      windowTitle: "SafeHaven · iOS preview",
       shots: [
-        { src: img("safehaven-app.webp"), label: "The app" },
-        { src: img("safehaven-disguises.webp"), label: "Pick a disguise" },
-        { src: img("safehaven-site.webp"), label: "Download site" },
+        { label: "Disguise", phones: [img("safehaven-cover-app.webp"), img("safehaven-scientific-mode.webp"), img("safehaven-private-home.webp")], captions: ["Calculator cover", "Still a real calculator", "Unlocked: private home"] },
+        { label: "Safety", phones: [img("safehaven-sos-alert.webp"), img("safehaven-journal.webp"), img("safehaven-friends.webp")], captions: ["One-tap SOS", "Private journal", "Trusted friends"] },
+        { label: "Support", phones: [img("safehaven-safebot.webp"), img("safehaven-find-resources.webp"), img("safehaven-resource-detail.webp")], captions: ["SafeBot chat", "Find resources", "Resource detail"] },
       ],
     },
     {

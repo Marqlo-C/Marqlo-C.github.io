@@ -49,7 +49,9 @@
         <div class="window-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title">${esc(p.windowTitle || slug(p.link, p.title))}</span></div>
         <div class="featured-body">
           <div class="gallery">
-            <div class="gallery-stage">${shots.map((sh, i) => `<img src="${esc(sh.src)}" alt="${esc(name)}: ${esc(sh.label)}" loading="lazy" decoding="async" class="${i ? "" : "on"}">`).join("")}</div>
+            <div class="gallery-stage${shots.some((sh) => sh.phones) ? " phones-stage" : ""}">${shots.map((sh, i) => sh.phones
+              ? `<div class="slide phones-row${i ? "" : " on"}">${sh.phones.map((src, k) => `<figure class="iphone"><div class="iphone-frame"><img src="${esc(src)}" alt="${esc(name)}: ${esc((sh.captions || [])[k] || sh.label)}" loading="lazy" decoding="async"></div><figcaption>${esc((sh.captions || [])[k] || "")}</figcaption></figure>`).join("")}</div>`
+              : `<img class="slide${i ? "" : " on"}" src="${esc(sh.src)}" alt="${esc(name)}: ${esc(sh.label)}" loading="lazy" decoding="async">`).join("")}</div>
             <div class="gallery-tabs" role="tablist">${shots.map((sh, i) => `<button type="button" role="tab" aria-selected="${!i}" data-i="${i}">${esc(sh.label)}</button>`).join("")}</div>
           </div>
           <div class="featured-copy">
@@ -90,7 +92,7 @@
     featuredRoot.addEventListener("click", (e) => {
       const b = e.target.closest(".gallery-tabs button"); if (!b) return;
       const g = b.closest(".gallery"), i = +b.dataset.i;
-      g.querySelectorAll(".gallery-stage img").forEach((im, k) => im.classList.toggle("on", k === i));
+      g.querySelectorAll(".gallery-stage > .slide").forEach((im, k) => im.classList.toggle("on", k === i));
       g.querySelectorAll(".gallery-tabs button").forEach((t, k) => t.setAttribute("aria-selected", k === i));
     });
   }
