@@ -304,7 +304,7 @@ main { position: relative; isolation: isolate; }
 .photo-copy h4 span { opacity: .72; }
 .photo-icons { display: flex; gap: 10px; margin-bottom: 14px; }
 .photo-icons img { width: 34px; height: 34px; border-radius: 8px; box-shadow: 0 6px 16px -6px rgba(0,0,0,.3), 0 0 0 1px rgba(0,0,0,.06); }
-.photo-copy p { margin: 0; font-size: 15.5px; display: flex; align-items: center; gap: 7px; color: rgba(29,29,31,.78); }
+.photo-copy p { margin: 0; font-size: 13px; display: flex; align-items: center; gap: 7px; color: rgba(29,29,31,.78); }
 .sos-ic { display: inline-grid; place-items: center; width: 1.25em; height: 1.25em; border-radius: 50%; background: #e9a23b; box-shadow: 0 4px 12px -4px rgba(60,10,20,.5); }
 .sos-ic svg { width: .72em; height: .72em; fill: none; stroke: #4a2414; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 900px) { .photo-copy { display: none; } .photo-slide.has-copy > img { position: static; width: 100%; object-position: 41% 100%; } }
