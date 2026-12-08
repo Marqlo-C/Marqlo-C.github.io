@@ -54,6 +54,12 @@
       link: ""
     },
     {
+      title: "MioCar Web Extension Scripts",
+      summary: "Tampermonkey/Greasemonkey userscripts automating the share.car admin portal: booking automation, data export and reporting for UC Davis EcoCAR and NCST research.",
+      tags: ["JavaScript", "Tampermonkey", "Automation", "API", "Jupyter Notebook", "Research"],
+      link: "https://github.com/Hummaton/MioCar-WebExtension-Scripts"
+    },
+    {
       title: "N-Body Solar System — Numerical Benchmarking",
       summary: "Controlled benchmarks of Runge-Kutta 4 against Velocity-Verlet for energy drift and orbital decay, checked against real planetary vectors pulled from NASA JPL Horizons. Plotted position error across time-step sizes and wrote up the trade-offs for the team.",
       tags: ["Python", "NumPy", "Matplotlib", "NASA JPL Horizons", "Numerical Methods"],
@@ -96,12 +102,6 @@
       summary: "CalHacks social-impact build: classifies waste from a photo and gives instant, accessible recycling guidance.",
       tags: ["JavaScript", "TypeScript", "HTML", "CSS", "AI"],
       link: ""
-    },
-    {
-      title: "MioCar Web Extension Scripts",
-      summary: "Tampermonkey/Greasemonkey userscripts automating the share.car admin portal: booking automation, data export and reporting for UC Davis EcoCAR and NCST research.",
-      tags: ["JavaScript", "Tampermonkey", "Automation", "API", "Jupyter Notebook", "Research"],
-      link: "https://github.com/Hummaton/MioCar-WebExtension-Scripts"
     },
     {
       title: "Aggie-gility — Adaptive Aerodynamics Prototype",
