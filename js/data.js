@@ -5,7 +5,7 @@
   const projects = [
     {
       featured: true,
-      title: "MailPilot — AI Career Platform & Chrome Companion",
+      title: "Mail Pilot — AI Career Platform & Chrome Companion",
       summary: "Connects to Gmail, triages job alerts and newsletters into a scored job pipeline, tailors one-page résumés and outreach drafts to each role, and bulk-unsubscribes from inbox noise. Runs on your own GPU through Ollama, with cloud fallback.",
       highlights: [
         "Three-tier inference: deterministic parsers for LinkedIn, Glassdoor, Indeed, JobLeads and Monster classify an email in ~2ms; other mail goes to local Llama 3.1 8B (2–10s per email) or one of 6 bring-your-own-key cloud providers.",
