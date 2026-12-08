@@ -64,6 +64,7 @@
       title: "N-Body Solar System — Numerical Benchmarking",
       summary: "Controlled benchmarks of Runge-Kutta 4 against Velocity-Verlet for energy drift and orbital decay, checked against real planetary vectors pulled from NASA JPL Horizons. Plotted position error across time-step sizes, sped up pairwise distance calculations with NumPy broadcasting, and wrote up the trade-offs for the team.",
       tags: ["Python", "NumPy", "Matplotlib", "NASA JPL Horizons", "Numerical Methods"],
+      demo: "lab/nbody/",
       link: ""
     },
     {
