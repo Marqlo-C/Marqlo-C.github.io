@@ -116,7 +116,7 @@
     const list = showAll ? rest : rest.slice(0, 4);
     grid.innerHTML = list.map(projectCard).join("");
     observe(grid);
-    toggle.textContent = showAll ? "Show fewer" : `View all ${rest.length} more projects`;
+    toggle.textContent = showAll ? "Show fewer" : `View ${rest.length} more projects`;
     toggle.setAttribute("aria-expanded", showAll);
   }
   if (grid) {
