@@ -62,7 +62,7 @@
     },
     {
       title: "N-Body Solar System — Numerical Benchmarking",
-      summary: "Controlled benchmarks of Runge-Kutta 4 against Velocity-Verlet for energy drift and orbital decay, checked against real planetary vectors pulled from NASA JPL Horizons. Plotted position error across time-step sizes and wrote up the trade-offs for the team.",
+      summary: "Controlled benchmarks of Runge-Kutta 4 against Velocity-Verlet for energy drift and orbital decay, checked against real planetary vectors pulled from NASA JPL Horizons. Plotted position error across time-step sizes, sped up pairwise distance calculations with NumPy broadcasting, and wrote up the trade-offs for the team.",
       tags: ["Python", "NumPy", "Matplotlib", "NASA JPL Horizons", "Numerical Methods"],
       link: ""
     },
@@ -81,9 +81,9 @@
     },
     {
       title: "Toes Down — Multiplayer Study Game",
-      summary: "Responsive React/Next.js experience for a collaborative study game with the Google Developer Student Club.",
+      summary: "Led a Google Developer Student Club team building a mobile party game with Next.js 15 and React 19. Wrote custom hooks and native touch-gesture handling with no UI or state libraries, and stopped misfires with a 40px swipe threshold and 800ms debounce.",
       tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
-      link: "https://github.com/Marqlo-C/Toes-Down",
+      link: "https://github.com/Marqlo-C/toes_down--game",
       liveLink: "https://toesdown.vercel.app/"
     },
     {
