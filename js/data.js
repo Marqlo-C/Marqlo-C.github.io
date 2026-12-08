@@ -50,7 +50,7 @@
       link: "https://github.com/Marqlo-C/SafeHaven",
       windowTitle: "SafeHaven · iOS preview",
       shots: [
-        { label: "Overview", photo: img("safehaven-hero.webp"), caption: "SafeHaven's private home, unlocked behind a disguise app", headline: ["Looks like any other app.", "Works like a lifeline."], icons: [img("safehaven-icon-calculator.png"), img("safehaven-icon-news.png"), img("safehaven-icon-weather.png")], tagline: "One tap away from help." },
+        { label: "Overview", photo: img("safehaven-hero.webp"), caption: "SafeHaven's private home, unlocked behind a disguise app", headline: ["Looks like any other app.", "Works like a lifeline."], icons: [img("safehaven-icon-calculator.png"), img("safehaven-icon-news.png"), img("safehaven-icon-weather.png")], tagline: "You’re one tap away from help." },
         { label: "Disguise", phones: [img("safehaven-cover-app.webp"), img("safehaven-scientific-mode.webp"), img("safehaven-private-home.webp")], captions: ["Calculator cover", "Still a real calculator", "Unlocked: private home"] },
         { label: "Safety", phones: [img("safehaven-sos-alert.webp"), img("safehaven-journal.webp"), img("safehaven-friends.webp")], captions: ["One-tap SOS", "Private journal", "Trusted friends"] },
         { label: "Support", phones: [img("safehaven-safebot.webp"), img("safehaven-find-resources.webp"), img("safehaven-resource-detail.webp")], captions: ["SafeBot chat", "Find resources", "Resource detail"] },
