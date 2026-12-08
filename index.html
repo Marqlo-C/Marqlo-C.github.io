@@ -7,12 +7,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Spectral:ital,wght@0,300;0,400;1,400&display=swap" rel="stylesheet">
+  <link rel="icon" href="resources/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
   <header class="nav-wrap">
     <nav class="nav container">
-      <a class="wordmark" href="#top">Marq Lott</a>
+      <a class="wordmark" href="#top"><span class="logo" aria-hidden="true">ml</span>Marq Lott</a>
       <div class="nav-links">
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
@@ -29,6 +30,7 @@
   <main id="top">
     <!-- HERO -->
     <section class="hero container">
+      <div class="flock-zone" aria-hidden="true"><canvas id="flock"></canvas><span class="flock-static">ml</span></div>
       <div class="hero-copy">
       <a class="strip" href="#timeline">
         <span class="strip-tag">Open</span>
@@ -212,5 +214,6 @@
 
   <script src="js/data.js" defer></script>
   <script src="js/site.js" defer></script>
+  <script src="js/flock.js" defer></script>
 </body>
 </html>
