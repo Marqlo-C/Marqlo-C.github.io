@@ -46,9 +46,12 @@
     // Rectangles (canvas coordinates, padded) the flock keeps out of.
     function measure() {
       if (!AVOID) return;
-      const c = cv.getBoundingClientRect(), pad = 18;
+      const c = cv.getBoundingClientRect(), pad = 12;
       boxes = [...document.querySelectorAll(AVOID)].map((el) => {
-        const r = el.getBoundingClientRect();
+        // Measure the content itself (text, buttons), not the element's full-width block box.
+        const range = document.createRange(); range.selectNodeContents(el);
+        const tr = range.getBoundingClientRect(), br = el.getBoundingClientRect();
+        const r = tr.width && tr.height ? tr : br;
         return [r.left - c.left - pad, r.top - c.top - pad, r.right - c.left + pad, r.bottom - c.top + pad];
       }).filter((b) => b[2] > 0 && b[0] < W && b[3] > 0 && b[1] < H);
     }
