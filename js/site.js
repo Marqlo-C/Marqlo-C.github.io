@@ -35,6 +35,7 @@
   let showAll = false;
 
   const linkRow = (p) => [
+    p.demo && `<a href="${esc(p.demo)}" target="_blank" rel="noopener">Try it live ↗</a>`,
     p.liveLink && `<a href="${esc(p.liveLink)}" target="_blank" rel="noopener">Live site ↗</a>`,
     p.link && `<a href="${esc(p.link)}" target="_blank" rel="noopener">View project →</a>`,
     ...(p.extraLinks || []).map((l) => `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} ↓</a>`)
