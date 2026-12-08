@@ -20,6 +20,7 @@
       extraLinks: [{ label: "Extension (.zip)", href: "https://github.com/Marqlo-C/MailPilot/releases/download/companion-latest/mailpilot-extension.zip" }],
       windowTitle: "mailpilot-prod.vercel.app",
       browser: true,
+      favicon: img("mailpilot-favicon.png"),
       shots: [
         { src: img("mailpilot-radar.webp"), label: "Job Radar" },
         { src: img("mailpilot-studio.webp"), label: "Résumé & Draft Studio" },

@@ -309,7 +309,8 @@ main { position: relative; isolation: isolate; }
 .browser .window-bar { justify-content: flex-start; align-items: flex-end; gap: 6px; padding-left: 84px; }
 .browser-tab { position: relative; display: flex; align-items: center; gap: 8px; height: 31px; min-width: 190px; padding: 0 12px; border-radius: 9px 9px 0 0;
   background: var(--tb, #2a2723); font: 500 12px/1 var(--sans, system-ui); color: var(--ink); }
-.tab-fav { width: 14px; height: 14px; border-radius: 4px; background: linear-gradient(135deg, #5b8def, #2f5da8); }
+.tab-fav { width: 16px; height: 16px; border-radius: 4px; background: linear-gradient(135deg, #5b8def, #2f5da8); object-fit: cover; }
+img.tab-fav { background: none; }
 .tab-x { margin-left: auto; opacity: .5; font-size: 14px; }
 .tab-new { align-self: center; opacity: .5; font-size: 16px; color: var(--ink); padding: 0 6px; }
 .browser-toolbar { display: flex; align-items: center; gap: 14px; height: 40px; padding: 0 14px; background: var(--tb, #2a2723); border-bottom: 1px solid var(--line-faint); }
