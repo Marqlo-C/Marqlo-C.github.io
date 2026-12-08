@@ -143,16 +143,16 @@
       blurb: "Graduated June 2026. Program Advisor for AvenueE Summer Bridge, mentoring 60 first-generation engineering students from low-income and underrepresented backgrounds through a two-week intensive. Explored adaptive aerodynamics for emergency braking with Arduino on the Aggie Mobility project. Shipped Embergency at HackDavis, Trashform and Noteworthy at CalHacks, and SafeHaven at a later hackathon, each with a different team. Contributed to Toes Down for the Google Developer Student Club. Active in NSBE and SAA."
     },
     {
-      date: "Until May 2024",
+      date: "Jan 2022 to May 2024",
       role: "A.S. Computer Science & Physics · 4.0 GPA",
       place: "San Joaquin Delta College",
       blurb: "Spent my savings living frugally and cramming what could have been three years of coursework into two. Graduated summa cum laude with an Associate’s in Computer Science and an Associate’s in Physics, one class short of an Associate’s in Mathematics, with a 4.0 GPA. The work meant no life outside of classes and studying. Built an N-body solar system model with the Physics, Mathematics and Computer Science Club: benchmarking RK4 against Velocity-Verlet integration against NASA JPL Horizons data."
     },
     {
-      date: "2021 to 2024",
+      date: "Late 2021",
       role: "Stepped back",
       place: "California",
-      blurb: "Left sales. Made the intentional call to go back to school because I knew I wanted to build systems, not sell them. That decision costs you in money, time and pride. But it forces clarity."
+      blurb: "Left sales and took about a month to make the call: go back to school, because I knew I wanted to build systems, not sell them. That decision costs you in money, time and pride. But it forces clarity."
     },
     {
       date: "2020 to 2021",
