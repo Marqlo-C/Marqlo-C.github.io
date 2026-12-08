@@ -81,9 +81,10 @@
     let ticking = false;
     const update = () => {
       ticking = false;
-      if (window.innerWidth < 760) return shot.style.setProperty("--tilt", 0);
-      const t = Math.max(0, Math.min(1, 1 - window.scrollY / (window.innerHeight * 0.6)));
+      const t = window.innerWidth < 760 ? 0 : Math.max(0, Math.min(1, 1 - window.scrollY / (window.innerHeight * 0.6)));
       shot.style.setProperty("--tilt", t.toFixed(3));
+      // Drop the transform entirely when flat so the window renders at full resolution.
+      shot.classList.toggle("flat", t === 0);
     };
     const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
     window.addEventListener("scroll", req, { passive: true });
