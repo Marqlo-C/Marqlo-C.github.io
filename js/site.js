@@ -30,17 +30,46 @@
   const toggle = document.getElementById("project-toggle");
   const countEl = document.getElementById("project-count");
   if (countEl) countEl.textContent = projects.length;
+  const expEl = document.getElementById("exp-count");
+  if (expEl) expEl.textContent = experiences.length;
   let showAll = false;
 
-  function renderProjects() {
-    const list = showAll ? projects : projects.slice(0, 4);
-    grid.innerHTML = list.map((p) => {
-      const [name, sub] = p.title.split(/\s+[—|]\s+/);
-      const links = [
-        p.liveLink && `<a href="${esc(p.liveLink)}" target="_blank" rel="noopener">Live site ↗</a>`,
-        p.link && `<a href="${esc(p.link)}" target="_blank" rel="noopener">View project →</a>`
-      ].filter(Boolean).join("");
-      return `
+  const linkRow = (p) => [
+    p.liveLink && `<a href="${esc(p.liveLink)}" target="_blank" rel="noopener">Live site ↗</a>`,
+    p.link && `<a href="${esc(p.link)}" target="_blank" rel="noopener">View project →</a>`,
+    ...(p.extraLinks || []).map((l) => `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} ↓</a>`)
+  ].filter(Boolean).join("");
+
+  // Featured project: a large window with a screenshot gallery and highlights.
+  function featuredCard(p, idx) {
+    const [name, sub] = p.title.split(/\s+[—|]\s+/);
+    const shots = p.shots || [];
+    return `
+      <article class="window project featured reveal">
+        <div class="window-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title">${esc(p.windowTitle || slug(p.link, p.title))}</span></div>
+        <div class="featured-body">
+          <div class="gallery">
+            <div class="gallery-stage">${shots.map((sh, i) => `<img src="${esc(sh.src)}" alt="${esc(name)}: ${esc(sh.label)}" loading="lazy" decoding="async" class="${i ? "" : "on"}">`).join("")}</div>
+            <div class="gallery-tabs" role="tablist">${shots.map((sh, i) => `<button type="button" role="tab" aria-selected="${!i}" data-i="${i}">${esc(sh.label)}</button>`).join("")}</div>
+          </div>
+          <div class="featured-copy">
+            <div class="fc-main">
+              <div class="eyebrow accent">Featured · ${esc(sub || "")}</div>
+              <h3>${esc(name)}</h3>
+              <p>${esc(p.summary)}</p>
+              <div class="tags">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+              <div class="links">${linkRow(p)}</div>
+            </div>
+            <ul class="highlights">${(p.highlights || []).map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
+          </div>
+        </div>
+      </article>`;
+  }
+
+  function projectCard(p) {
+    const [name, sub] = p.title.split(/\s+[—|]\s+/);
+    const links = linkRow(p);
+    return `
         <article class="window project reveal">
           <div class="window-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title">${esc(slug(p.link, p.title))}</span>
             ${p.link ? "" : '<span class="window-badge">private</span>'}</div>
@@ -52,9 +81,25 @@
             ${links ? `<div class="links">${links}</div>` : ""}
           </div>
         </article>`;
-    }).join("");
+  }
+
+  const featured = projects.filter((p) => p.featured), rest = projects.filter((p) => !p.featured);
+  const featuredRoot = document.getElementById("featured-projects");
+  if (featuredRoot) {
+    featuredRoot.innerHTML = featured.map(featuredCard).join("");
+    featuredRoot.addEventListener("click", (e) => {
+      const b = e.target.closest(".gallery-tabs button"); if (!b) return;
+      const g = b.closest(".gallery"), i = +b.dataset.i;
+      g.querySelectorAll(".gallery-stage img").forEach((im, k) => im.classList.toggle("on", k === i));
+      g.querySelectorAll(".gallery-tabs button").forEach((t, k) => t.setAttribute("aria-selected", k === i));
+    });
+  }
+
+  function renderProjects() {
+    const list = showAll ? rest : rest.slice(0, 4);
+    grid.innerHTML = list.map(projectCard).join("");
     observe(grid);
-    toggle.textContent = showAll ? "Show fewer" : `View all ${projects.length} projects`;
+    toggle.textContent = showAll ? "Show fewer" : `View all ${rest.length} more projects`;
     toggle.setAttribute("aria-expanded", showAll);
   }
   if (grid) {
