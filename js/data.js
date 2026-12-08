@@ -19,6 +19,7 @@
       link: "https://github.com/Marqlo-C/MailPilot",
       extraLinks: [{ label: "Extension (.zip)", href: "https://github.com/Marqlo-C/MailPilot/releases/download/companion-latest/mailpilot-extension.zip" }],
       windowTitle: "mailpilot-prod.vercel.app",
+      browser: true,
       shots: [
         { src: img("mailpilot-radar.webp"), label: "Job Radar" },
         { src: img("mailpilot-studio.webp"), label: "Résumé & Draft Studio" },
@@ -40,6 +41,7 @@
       link: "https://github.com/Marqlo-C/SafeHaven",
       windowTitle: "SafeHaven · iOS preview",
       shots: [
+        { label: "Overview", photo: img("safehaven-hero.webp"), caption: "SafeHaven's private home, unlocked behind the calculator" },
         { label: "Disguise", phones: [img("safehaven-cover-app.webp"), img("safehaven-scientific-mode.webp"), img("safehaven-private-home.webp")], captions: ["Calculator cover", "Still a real calculator", "Unlocked: private home"] },
         { label: "Safety", phones: [img("safehaven-sos-alert.webp"), img("safehaven-journal.webp"), img("safehaven-friends.webp")], captions: ["One-tap SOS", "Private journal", "Trusted friends"] },
         { label: "Support", phones: [img("safehaven-safebot.webp"), img("safehaven-find-resources.webp"), img("safehaven-resource-detail.webp")], captions: ["SafeBot chat", "Find resources", "Resource detail"] },
