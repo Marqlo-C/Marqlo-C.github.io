@@ -257,10 +257,14 @@ h3 { font: 400 clamp(22px, 2vw, 26px)/1.2 var(--serif); letter-spacing: -.01em; 
 .wordmark { display: inline-flex; align-items: center; gap: 10px; }
 .logo { width: 30px; height: 30px; border-radius: 8px; background: var(--ink); color: var(--bg); display: grid; place-items: center; font: italic 500 15px/1 var(--serif); letter-spacing: -.04em; }
 
-/* ---- Flock (hero) ---- */
-.hero { position: relative; padding-top: 24px; }
-.flock-zone { position: relative; height: 260px; margin: 0 auto 8px; max-width: 900px; }
-.flock-zone canvas { --dot: rgba(27,25,22,.5); position: absolute; inset: 0; width: 100%; height: 100%; }
-.flock-static { display: none; position: absolute; inset: 0; place-items: center; font: italic 600 120px/1 var(--serif); color: var(--ink); opacity: .12; letter-spacing: -.04em; }
-@media (max-width: 640px) { .hero { padding-top: 12px; } .flock-zone { height: 170px; } .flock-static { font-size: 84px; } }
-@media (prefers-reduced-motion: reduce) { .flock-zone canvas { display: none; } .flock-static { display: grid; } }
+/* ---- Flock: murmuration behind the hero, right edge (desktop only) ---- */
+main { position: relative; isolation: isolate; }
+.sky { position: absolute; left: 0; right: 0; top: 0; height: clamp(520px, 52vw, 720px); z-index: -1; pointer-events: none; }
+.sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; color: var(--ink);
+  --birds-weight: 1.6;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+  mask-composite: intersect; }
+@media (max-width: 1100px) { .sky { display: none; } }
+@media (min-width: 1101px) { .hero h1 { font-size: clamp(44px, 5.2vw, 80px); } .hero .lede { max-width: 560px; } }
