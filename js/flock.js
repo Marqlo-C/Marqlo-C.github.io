@@ -14,6 +14,9 @@
     const ds = cv.dataset;
     const [x0, x1, y0, y1] = (ds.area || ".35,.8,.3,.6").split(",").map(Number);
     const N = +(ds.count || 2400), FORM = "form" in ds, MARK = +(ds.mark || .34), FREE = +(ds.free || .12);
+    const AT = ds.at ? ds.at.split(",").map(Number) : [(x0 + x1) / 2, (y0 + y1) / 2]; // monogram centre
+    const AVOID = ds.avoid || "";                // selector: birds steer around these elements
+    let boxes = [];
     const SCALE = +(ds.radius || 1), HOLD = +(ds.hold || 7000), FLY = 11000, CYCLE = HOLD + FLY;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const px = new Float32Array(N), py = new Float32Array(N), vx = new Float32Array(N), vy = new Float32Array(N);
@@ -24,7 +27,7 @@
     for (let i = 0; i < N; i++) { z[i] = Math.random(); joins[i] = Math.random() >= FREE ? 1 : 0; }
 
     function sampleMark() {
-      const mh = Math.round(Math.min(W, H) * MARK), mw = Math.round(mh * 1.25);
+      const mh = Math.round(MARK > 1 ? MARK : Math.min(W, H) * MARK), mw = Math.round(mh * 1.25);
       const o = document.createElement("canvas"); o.width = mw; o.height = mh;
       const g = o.getContext("2d");
       g.font = `italic 600 ${Math.round(mh * 1.05)}px Spectral, Georgia, serif`;
@@ -32,12 +35,22 @@
       g.fillText("ml", mw / 2, mh * 0.47);
       const d = g.getImageData(0, 0, mw, mh).data, pts = [];
       for (let y = 0; y < mh; y += 2) for (let x = 0; x < mw; x += 2) if (d[(y * mw + x) * 4 + 3] > 140) pts.push(x, y);
-      const n = pts.length / 2 || 1, cx = W * (x0 + x1) / 2, cy = H * (y0 + y1) / 2;
+      const n = pts.length / 2 || 1, cx = W * AT[0], cy = H * AT[1];
       for (let i = 0; i < N; i++) {
         const k = ((Math.random() * n) | 0) * 2;
         tx[i] = cx - mw / 2 + (pts[k] ?? mw / 2) + (Math.random() - .5) * 3;
         ty[i] = cy - mh / 2 + (pts[k + 1] ?? mh / 2) + (Math.random() - .5) * 3;
       }
+    }
+
+    // Rectangles (canvas coordinates, padded) the flock keeps out of.
+    function measure() {
+      if (!AVOID) return;
+      const c = cv.getBoundingClientRect(), pad = 18;
+      boxes = [...document.querySelectorAll(AVOID)].map((el) => {
+        const r = el.getBoundingClientRect();
+        return [r.left - c.left - pad, r.top - c.top - pad, r.right - c.left + pad, r.bottom - c.top + pad];
+      }).filter((b) => b[2] > 0 && b[0] < W && b[3] > 0 && b[1] < H);
     }
 
     function setup() {
@@ -47,6 +60,7 @@
       cols = Math.ceil(W / CELL); rows = Math.ceil(H / CELL); head = new Int32Array(cols * rows);
       const cs = getComputedStyle(cv);
       color = cs.color; weight = parseFloat(cs.getPropertyValue("--birds-weight")) || 1;
+      measure();
       if (FORM) sampleMark();
       const cx = W * (x0 + x1) / 2, cy = H * (y0 + y1) / 2, r = Math.min(W, H) * .2;
       for (let i = 0; i < N; i++) {
@@ -116,6 +130,14 @@
 
         if (x < EDGE) fx += (EDGE - x) * .012; else if (x > W - EDGE) fx -= (x - (W - EDGE)) * .012;
         if (y < EDGE) fy += (EDGE - y) * .012; else if (y > H - EDGE) fy -= (y - (H - EDGE)) * .012;
+
+        for (let q = 0; q < boxes.length; q++) {
+          const b = boxes[q];
+          if (x > b[0] && x < b[2] && y > b[1] && y < b[3]) {
+            const l = x - b[0], rr = b[2] - x, t = y - b[1], bb = b[3] - y, m = Math.min(l, rr, t, bb), p = .6 + m * .02;
+            if (m === l) fx -= p; else if (m === rr) fx += p; else if (m === t) fy -= p; else fy += p;
+          }
+        }
 
         const f = joins[i] ? F : 0;
         if (f > 0) { fx = fx * (1 - f) + ((tx[i] - x) * .08 - vx[i] * .5) * f; fy = fy * (1 - f) + ((ty[i] - y) * .08 - vy[i] * .5) * f; }
