@@ -93,7 +93,7 @@
       summary: "Led a Google Developer Student Club team building a mobile party game with Next.js 15 and React 19. Wrote custom hooks and native touch-gesture handling with no UI or state libraries, and stopped misfires with a 40px swipe threshold and 800ms debounce.",
       tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
       link: "https://github.com/Marqlo-C/toes_down--game",
-      liveLink: "https://toesdown.vercel.app/"
+      liveLink: "https://toesdown.marqlott.dev/"
     },
     {
       title: "Embergency — Wildfire Response Web App",
