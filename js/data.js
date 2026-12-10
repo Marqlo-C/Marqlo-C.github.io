@@ -22,18 +22,12 @@
       browser: true,
       favicon: img("mailpilot-favicon.png"),
       shots: [
-        { src: img("mailpilot-subscriptions.webp"), path: "/subscriptions", label: "Subscriptions" },
-        { src: img("mailpilot-unsubscribe.webp"), path: "/subscriptions", label: "Unsubscribe" },
-        { src: img("mailpilot-unsubscribed.webp"), path: "/subscriptions", label: "Unsubscribed" },
-        { src: img("mailpilot-snapshot.webp"), path: "/subscriptions", label: "Snapshots" },
         { src: img("mailpilot-radar.webp"), path: "/jobs", label: "Leads" },
-        { src: img("mailpilot-job-details.webp"), path: "/jobs", label: "Quick Look" },
         { src: img("mailpilot-studio.webp"), path: "/jobs", label: "Draft" },
-        { src: img("mailpilot-accounts.webp"), path: "/settings", label: "Accounts" },
-        { src: img("mailpilot-profile.webp"), path: "/settings", label: "Profile" },
         { src: img("mailpilot-tailoring.webp"), path: "/settings", label: "Tailoring" },
         { src: img("mailpilot-ollama.webp"), path: "/settings", label: "Ollama" },
-        { src: img("mailpilot-themes.webp"), path: "/settings", label: "Themes" },
+        { src: img("mailpilot-subscriptions.webp"), path: "/subscriptions", label: "Subscriptions" },
+        { src: img("mailpilot-unsubscribe.webp"), path: "/subscriptions", label: "Unsubscribe" },
       ],
     },
     {
@@ -57,6 +51,29 @@
       ],
     },
     {
+      featured: true,
+      title: "Trashform — AI Recycling Assistant",
+      summary: "Point a camera at trash and it tells you which bin it goes in. I trained the waste classifier, then rebuilt our CalHacks app so the model runs entirely in the browser and a Python serverless API handles the rest.",
+      highlights: [
+        "MobileNetV2 fine-tuned with transfer learning on 10 waste classes (90%+ validation accuracy), running on-device with TensorFlow.js: photos never leave the phone, and the live camera classifies about 3 frames a second.",
+        "Wrote my own Keras 3 → TensorFlow.js converter after the official one couldn't read the model: 161 layers, 8-bit weights, 12 MB down to 3 MB.",
+        "Says “not sure” instead of guessing: confidence and blank-frame checks catch what the model was never trained on, and every correction feeds an accuracy report card.",
+        "Python serverless API on Vercel asks Claude for nearby drop-offs in one call, with caching, per-client rate limits and offline fallbacks · 79 tests in CI.",
+      ],
+      tags: ["TensorFlow.js", "Transfer Learning", "Python", "React", "TypeScript", "Serverless", "Claude API", "Vercel"],
+      liveLink: "https://trashform.marqlott.dev/",
+      link: "https://github.com/Marqlo-C/trashform-ai",
+      windowTitle: "trashform.marqlott.dev",
+      browser: true,
+      favicon: img("trashform-favicon.png"),
+      shots: [
+        { src: img("trashform-live-camera.webp"), path: "/", label: "Live camera" },
+        { src: img("trashform-result.webp"), path: "/#result", label: "Result" },
+        { src: img("trashform-not-sure.webp"), path: "/#result", label: "Not sure" },
+        { src: img("trashform-guide.webp"), path: "/#guide", label: "Item guide" },
+      ],
+    },
+    {
       title: "EcoCAR | MioCar Backend & Fleet Telematics",
       summary: "Backend for UC Davis EcoCAR’s mobility team: a telematics pipeline tracking 50+ connected EVs with Tampermonkey userscripts and FastAPI ingestion. Moved 11 exposed secrets out of the Next.js frontend behind JWT-validated services, fixed a 4-month signup outage, and built a RAG assistant with LangChain and MongoDB memory. (Production details confidential.)",
       tags: ["FastAPI", "Next.js", "TypeScript", "Python", "Docker", "PostgreSQL", "LangChain", "MongoDB"],
@@ -67,13 +84,6 @@
       summary: "Tampermonkey/Greasemonkey userscripts automating the share.car admin portal: booking automation, data export and reporting for UC Davis EcoCAR and NCST research.",
       tags: ["JavaScript", "Tampermonkey", "Automation", "API", "Jupyter Notebook", "Research"],
       link: "https://github.com/Hummaton/MioCar-WebExtension-Scripts"
-    },
-    {
-      title: "Trashform — AI Recycling Assistant",
-      summary: "Point a camera at trash and it tells you which bin it goes in. I trained the MobileNetV2 classifier, then rebuilt the CalHacks app so it runs in the browser with TensorFlow.js; a Python serverless API asks Claude for nearby drop-offs.",
-      tags: ["TensorFlow.js", "Transfer Learning", "Python", "React", "TypeScript", "Serverless", "Claude API", "Vercel"],
-      link: "https://github.com/Marqlo-C/trashform-ai",
-      liveLink: "https://trashform.marqlott.dev/"
     },
     {
       title: "N-Body Solar System — Numerical Benchmarking",
