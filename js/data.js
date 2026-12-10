@@ -69,6 +69,13 @@
       link: "https://github.com/Hummaton/MioCar-WebExtension-Scripts"
     },
     {
+      title: "Trashform — AI Recycling Assistant",
+      summary: "Point a camera at trash and it tells you which bin it goes in. I trained the MobileNetV2 classifier, then rebuilt the CalHacks app so it runs in the browser with TensorFlow.js; a Python serverless API asks Claude for nearby drop-offs.",
+      tags: ["TensorFlow.js", "Transfer Learning", "Python", "React", "TypeScript", "Serverless", "Claude API", "Vercel"],
+      link: "https://github.com/Marqlo-C/trashform-ai",
+      liveLink: "https://trashform.marqlott.dev/"
+    },
+    {
       title: "N-Body Solar System — Numerical Benchmarking",
       summary: "Controlled benchmarks of Runge-Kutta 4 against Velocity-Verlet for energy drift and orbital decay, checked against real planetary vectors pulled from NASA JPL Horizons. Plotted position error across time-step sizes, sped up pairwise distance calculations with NumPy broadcasting, and wrote up the trade-offs for the team.",
       tags: ["Python", "NumPy", "Matplotlib", "NASA JPL Horizons", "Numerical Methods"],
@@ -106,12 +113,6 @@
       title: "Noteworthy — AI Math Notes & Animation Suite",
       summary: "CalHacks build: a React + TypeScript + Vite note app with a Python backend that turns text prompts into 3Blue1Brown-style Manim videos, with LaTeX support and instant previews.",
       tags: ["React", "TypeScript", "Vite", "Python", "Manim", "LaTeX", "AI"],
-      link: ""
-    },
-    {
-      title: "Trashform — AI Waste Classifier",
-      summary: "CalHacks social-impact build: classifies waste from a photo and gives instant, accessible recycling guidance.",
-      tags: ["JavaScript", "TypeScript", "HTML", "CSS", "AI"],
       link: ""
     },
     {
