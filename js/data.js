@@ -110,14 +110,15 @@
       title: "Toes Down — Multiplayer Study Game",
       summary: "Led a Google Developer Student Club team building a mobile party game with Next.js 15 and React 19. Wrote custom hooks and native touch-gesture handling with no UI or state libraries, and stopped misfires with a 40px swipe threshold and 800ms debounce.",
       tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
-      link: "https://github.com/Marqlo-C/toes_down--game",
+      link: "https://github.com/Marqlo-C/toes-down-game",
       liveLink: "https://toesdown.marqlott.dev/"
     },
     {
       title: "Embergency — Wildfire Response Web App",
-      summary: "HackDavis build: overlaid real-time wildfire data with cell-tower coverage to surface dead zones and support responders.",
-      tags: ["JavaScript", "HTML", "CSS", "REST APIs", "Real-Time Data", "OpenWeatherMap", "Xweather", "Unwired Labs"],
-      link: "https://github.com/Marqlo-C/Embergency"
+      summary: "HackDavis build: live wildfire proximity, smoke AQI, power-grid, hospital routing, and FCC cell-tower readiness tool built for California GovOps & first responders.",
+      tags: ["React", "TypeScript", "Tailwind CSS", "Leaflet", "Vercel", "NIFC", "FCC / HIFLD", "OpenWeatherMap"],
+      link: "https://github.com/Marqlo-C/embergency-wildfire-response",
+      liveLink: "https://embergency.marqlott.dev/"
     },
     {
       title: "Noteworthy — AI Math Notes & Animation Suite",

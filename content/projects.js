@@ -103,8 +103,8 @@
         summary:
           "Built a responsive React/Next.js experience for a collaborative study game with the Google Developer Student Club.",
         tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
-        link: "https://github.com/Marqlo-C/Toes-Down",
-        liveLink: "https://toesdown.vercel.app/",
+        link: "https://github.com/Marqlo-C/toes-down-game",
+        liveLink: "https://toesdown.marqlott.dev/",
       },
       {
         title: "Embergency — Wildfire Response Web App",
