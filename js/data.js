@@ -79,7 +79,7 @@
       title: "Connect 4 — Adversarial Search Engine",
       summary: "Game engine with minimax, alpha-beta pruning, time-bounded killable worker threads and Monte Carlo rollouts across 4 threads. Cut search complexity by 30% and sped up simulation by 25%.",
       tags: ["Python", "AI", "Minimax", "Alpha-Beta Pruning", "Monte Carlo", "Concurrency", "Pygame"],
-      link: "https://github.com/Marqlo-C/Connect4-Agent"
+      link: "https://github.com/Marqlo-C/connect-4-player-agent"
     },
     {
       title: "Grocer's Gauntlet — Procedural Roguelite Shopping Crawler",
