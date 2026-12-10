@@ -22,12 +22,12 @@
       browser: true,
       favicon: img("mailpilot-favicon.png"),
       shots: [
+        { src: img("mailpilot-subscriptions.webp"), path: "/subscriptions", label: "Subscriptions" },
+        { src: img("mailpilot-unsubscribe.webp"), path: "/subscriptions", label: "Unsubscribe" },
         { src: img("mailpilot-radar.webp"), path: "/jobs", label: "Leads" },
         { src: img("mailpilot-studio.webp"), path: "/jobs", label: "Draft" },
         { src: img("mailpilot-tailoring.webp"), path: "/settings", label: "Tailoring" },
         { src: img("mailpilot-ollama.webp"), path: "/settings", label: "Ollama" },
-        { src: img("mailpilot-subscriptions.webp"), path: "/subscriptions", label: "Subscriptions" },
-        { src: img("mailpilot-unsubscribe.webp"), path: "/subscriptions", label: "Unsubscribe" },
       ],
     },
     {
