@@ -15,10 +15,10 @@
         "~150k lines of TypeScript · 15 Prisma models · 23 API routes · 1,234 tests passing.",
       ],
       tags: ["Next.js", "React 19", "TypeScript", "PostgreSQL", "Prisma", "Ollama", "Gmail API", "Upstash Redis", "Vitest", "Chrome Extension"],
-      liveLink: "https://mailpilot-prod.vercel.app",
+      liveLink: "https://mailpilot.marqlott.dev",
       link: "https://github.com/Marqlo-C/MailPilot",
       extraLinks: [{ label: "Extension (.zip)", href: "https://github.com/Marqlo-C/MailPilot/releases/download/companion-latest/mailpilot-extension.zip" }],
-      windowTitle: "mailpilot-prod.vercel.app",
+      windowTitle: "mailpilot.marqlott.dev",
       browser: true,
       favicon: img("mailpilot-favicon.png"),
       shots: [
