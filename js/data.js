@@ -115,8 +115,8 @@
     },
     {
       title: "Embergency — Wildfire Response Web App",
-      summary: "HackDavis build: live wildfire proximity, smoke AQI, power-grid, hospital routing, and FCC cell-tower readiness tool built for California GovOps & first responders.",
-      tags: ["React", "TypeScript", "Tailwind CSS", "Leaflet", "Vercel", "NIFC", "FCC / HIFLD", "OpenWeatherMap"],
+      summary: "HackDavis build, since expanded: wildfire warnings for any US address. Plans a road-routed escape that avoids the fire, the wind-driven ember plume and Caltrans closures, sends push alerts for saved places with the app closed, and works offline. Pulls 15+ live sources including NIFC, NASA VIIRS, NWS, FEMA and Medicare hospital data.",
+      tags: ["React", "TypeScript", "Leaflet", "Vercel Functions", "Web Push", "PWA", "OSRM", "NASA FIRMS"],
       link: "https://github.com/Marqlo-C/embergency-wildfire-response",
       liveLink: "https://embergency.marqlott.dev/"
     },
