@@ -209,12 +209,18 @@
     grid.innerHTML = list.map(projectCard).join("");
     observe(grid);
     wireClips(grid);
-    toggle.textContent = showAll ? "Show fewer" : `View ${rest.length} more projects`;
+    toggle.textContent = showAll ? "Show fewer" : `View ${rest.length - 4} more projects`;
     toggle.setAttribute("aria-expanded", showAll);
   }
   if (grid) {
     renderProjects();
-    toggle.addEventListener("click", () => { showAll = !showAll; renderProjects(); });
+    toggle.addEventListener("click", () => {
+      // Collapsing removes cards above the button: keep the button where it was on screen
+      // so the reader doesn't land several sections further down.
+      const before = toggle.getBoundingClientRect().top;
+      showAll = !showAll; renderProjects();
+      if (!showAll) scrollBy({ top: toggle.getBoundingClientRect().top - before, behavior: "instant" });
+    });
   }
 
   const tl = document.getElementById("timeline-list");
