@@ -8,7 +8,7 @@ The personal portfolio of Marq Lott: a single static page with no build step and
 - **About** and **Stack.**
 - **Projects:**
   - Featured projects are shown as mock app windows with a tabbed screenshot gallery: a browser window with a live URL bar for Mail Pilot, iPhone mockups for SafeHaven.
-  - The rest are listed as cards.
+  - The rest are cards, ordered by priority (internships first). Each card has a media strip that stays dimmed until hover: a short clip that plays only while the card is hovered or focused, a screenshot, or a small labeled illustration for private or physical projects.
 - **Experience:** a timeline.
 - **Contact:** links to GitHub, LinkedIn and the résumé.
 
@@ -52,8 +52,13 @@ Edit the `projects` list in `js/data.js`. List order is display order.
   - `phones`, up to three phone screenshots, plus `captions`
   - `photo`, a full-bleed image, plus an optional `headline`, `icons` and `tagline` laid over it
 - **Browser window:** set `browser: true` and `windowTitle` to show the project in a browser window with a URL bar.
+- **Card media strip** (non-featured projects), set with `media`:
+  - `{ kind: "image", src, alt }`: a screenshot
+  - `{ kind: "video", src, poster, alt }`: a muted clip that plays on hover. Add `pixel: true` for pixel art, `fit: "contain"` to letterbox instead of crop.
+  - `{ kind: "sql" | "inject" | "stego" | "manim" | "aero" }`: one of the built-in illustrations in `js/site.js` (`STRIPS`)
+- **Card extras:** `chip` shows a short stat pill under the title; `spark` (SVG polyline points in a 120×26 box) draws a small line chart beside it.
 
-Screenshots go in `resources/images/projects/`, as `.webp` where possible. Keep every shot in one gallery the same size so the window doesn't jump between tabs. Cross out emails, phone numbers and keys before adding a screenshot.
+Screenshots and clips go in `resources/images/projects/`, as `.webp` and `.mp4` where possible. The strip is 140px tall and about 3.9:1, so crop media to that shape. Keep clips short (3 to 10 seconds), silent, and under about 200 KB. Keep every shot in one gallery the same size so the window doesn't jump between tabs. Cross out emails, phone numbers and keys before adding a screenshot.
 
 ### Experience
 
