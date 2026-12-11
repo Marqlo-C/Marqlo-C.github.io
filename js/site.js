@@ -97,12 +97,21 @@
           <div class="pm-injected"><span class="pm-kv"><span>Repeat Interval</span><b>Weekly ▾</b></span><span class="pm-kv"><span>Repeat End Date</span><b>Jun 12</b></span></div></div>${arrow}
         <div class="pm-col"><span class="pm-label">Userscript</span><span class="pm-note">Checks availability, then books every week</span>
           <div class="pm-bar"><i style="width:58%"></i></div><span class="pm-mono">7 / 12 bookings created</span></div>${illo}</div>`,
-    stego: () => `<div class="pm-pane pm-row">
-        <div class="pm-col"><span class="pm-node pm-msg">MEET AT NOON</span><span class="pm-bits">01001101 01000101 01000101 01010100 00100000 …</span></div>${arrow}
-        <div class="pm-col pm-center"><div class="pm-pixels">${Array.from({ length: 40 }, (_, i) => {
-          const g = 38 + ((i * 37) % 5) * 9;
-          return [3, 7, 12, 18, 21, 26, 33, 37].includes(i) ? '<i class="bit"></i>' : `<i style="background:rgb(${g},${g - 3},${g - 8})"></i>`;
-        }).join("")}</div><span class="pm-label">hidden in pixels</span></div></div>`,
+    covert: () => {
+      // Bar heights traced from the project's own histograms of inter-packet delay.
+      const hist = (vals, max, cls) => `<svg viewBox="0 0 120 56" preserveAspectRatio="none" aria-hidden="true">${vals.map((v, i) => {
+        const w = 120 / vals.length, h = (v / max) * 52;
+        return `<rect class="${cls}" x="${(i * w + .6).toFixed(1)}" y="${(56 - h).toFixed(1)}" width="${(w - 1.2).toFixed(1)}" height="${h.toFixed(1)}" rx=".8"/>`;
+      }).join("")}<path d="M0 55.5H120"/></svg>`;
+      const base = [58, 68, 43, 39, 31, 45, 41, 26, 15, 17, 11, 17, 13, 9, 9, 7, 12, 6, 6, 3, 4, 3, 3, 4];
+      const naive = [0, 0, 0, 0, 0, 104, 104, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 88, 88, 0, 0, 0, 0, 0];
+      const shaped = [41, 37, 26, 0, 0, 15, 10, 6, 3, 10, 4, 4, 7, 8, 3, 2, 4, 3, 3, 0, 1, 0, 2, 0];
+      const panel = (label, note, svg, cls = "") => `<div class="pm-hist${cls}"><span class="pm-label">${label}</span>${svg}<span class="pm-histnote">${note}</span></div>`;
+      return `<div class="pm-pane pm-row pm-hists">
+        ${panel("Real Skype traffic", "delay between packets", hist(base, 68, "b"))}${arrow}
+        ${panel("Naive encoding", "only 2 delays · obvious", hist(naive, 104, "n"), " pm-bad")}${arrow}
+        ${panel("Percentile encoding", "matches real traffic", hist(shaped, 68, "s"), " pm-good")}</div>`;
+    },
     manim: () => `<div class="pm-pane pm-row">
         <div class="pm-col"><span class="pm-label">Prompt</span><span class="pm-node">Show the derivative of x² as a tangent line</span></div>${arrow}
         <div class="pm-plot"><svg viewBox="0 0 168 100" role="img" aria-label="Illustration: parabola y equals x squared with a tangent line">

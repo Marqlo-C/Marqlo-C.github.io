@@ -153,10 +153,10 @@
       link: "https://www.linkedin.com/in/marq-lott/details/projects/#1727734114532"
     },
     {
-      title: "Secret Message Encoder — Probability",
-      summary: "Python notebook encoding messages with probability and steganography techniques.",
-      tags: ["Python", "Jupyter Notebook", "Probability", "Steganography", "NumPy", "Pandas"],
-      media: { kind: "stego" },
+      title: "Secret Message Encoder — Covert Channels · Probability",
+      summary: "ECS 132 final project: a covert timing channel that hides a secret message in the gaps between network packets, then shapes those gaps to match real Skype traffic so the hidden stream is statistically hard to detect. Simulated buffer overflow and underflow odds under uniform and exponential delay models.",
+      tags: ["Python", "Jupyter Notebook", "Probability", "Covert Channels", "NumPy", "Pandas", "Matplotlib"],
+      media: { kind: "covert" },
       link: "https://github.com/Marqlo-C/Secret_Message_Encoder"
     }
   ];

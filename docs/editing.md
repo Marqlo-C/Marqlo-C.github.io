@@ -23,7 +23,7 @@ Edit the `projects` list in `js/data.js`. List order is display order.
 - **Card media strip** (non-featured projects), set with `media`:
   - `{ kind: "image", src, alt }`: a screenshot
   - `{ kind: "video", src, poster, alt }`: a muted clip that plays on hover. Add `pixel: true` for pixel art, `fit: "contain"` to letterbox instead of crop.
-  - `{ kind: "sql" | "inject" | "stego" | "manim" | "aero" }`: one of the built-in illustrations in `js/site.js` (`STRIPS`)
+  - `{ kind: "sql" | "inject" | "covert" | "manim" | "aero" }`: one of the built-in illustrations in `js/site.js` (`STRIPS`)
 - **Card extras:** `chip` shows a short stat pill under the title; `spark` (SVG polyline points in a 120×26 box) draws a small line chart beside it.
 
 Screenshots and clips go in `resources/images/projects/`, as `.webp` and `.mp4` where possible. The strip is 140px tall and about 3.9:1, so crop media to that shape. Keep clips short (3 to 10 seconds), silent, and under about 200 KB. Keep every shot in one gallery the same size so the window doesn't jump between tabs. Cross out emails, phone numbers and keys before adding a screenshot.
