@@ -74,75 +74,90 @@
       ],
     },
     {
-      title: "EcoCAR | MioCar Backend & Fleet Telematics",
-      summary: "Backend for UC Davis EcoCAR’s mobility team: a telematics pipeline tracking 50+ connected EVs with Tampermonkey userscripts and FastAPI ingestion. Moved 11 exposed secrets out of the Next.js frontend behind JWT-validated services, fixed a 4-month signup outage, and built a RAG assistant with LangChain and MongoDB memory. (Production details confidential.)",
+      title: "EcoCAR | Internship · MioCar Backend & Fleet Telematics",
+      summary: "Backend for UC Davis EcoCAR’s mobility team: a telematics pipeline tracking 50+ connected EVs with Tampermonkey userscripts and FastAPI ingestion. Moved 11 exposed secrets out of the Next.js frontend behind JWT-validated services, fixed a 4-month signup outage, and built a LangChain assistant that turns plain-English questions into SQL over bookings, vehicles and members, linking every result back to the share.car admin page. (Production details confidential.)",
       tags: ["FastAPI", "Next.js", "TypeScript", "Python", "Docker", "PostgreSQL", "LangChain", "MongoDB"],
+      chip: "11 secrets behind JWT · 4-month outage fixed",
+      media: { kind: "sql" },
       link: ""
-    },
-    {
-      title: "MioCar Web Extension Scripts",
-      summary: "Tampermonkey/Greasemonkey userscripts automating the share.car admin portal: booking automation, data export and reporting for UC Davis EcoCAR and NCST research.",
-      tags: ["JavaScript", "Tampermonkey", "Automation", "API", "Jupyter Notebook", "Research"],
-      link: "https://github.com/Hummaton/MioCar-WebExtension-Scripts"
-    },
-    {
-      title: "N-Body Solar System — Numerical Benchmarking",
-      summary: "Controlled benchmarks of Runge-Kutta 4 against Velocity-Verlet for energy drift and orbital decay, checked against real planetary vectors pulled from NASA JPL Horizons. Plotted position error across time-step sizes, sped up pairwise distance calculations with NumPy broadcasting, and wrote up the trade-offs for the team.",
-      tags: ["Python", "NumPy", "Matplotlib", "NASA JPL Horizons", "Numerical Methods"],
-      demo: "https://nbody.marqlott.dev",
-      link: ""
-    },
-    {
-      title: "Connect 4 — Adversarial Search Engine",
-      summary: "Game engine with minimax, alpha-beta pruning, time-bounded killable worker threads and Monte Carlo rollouts across 4 threads. Cut search complexity by 30% and sped up simulation by 25%.",
-      tags: ["Python", "AI", "Minimax", "Alpha-Beta Pruning", "Monte Carlo", "Concurrency", "Pygame"],
-      demo: "https://connect4.marqlott.dev",
-      link: "https://github.com/Marqlo-C/connect-4-player-agent"
-    },
-    {
-      title: "Grocer's Gauntlet — Procedural Roguelite Shopping Crawler",
-      summary: "Run-based shopping crawler built in Godot 4. Each trip deeper into the store raises risk and opportunity. Cart selection, procedural aisles, a haggling minigame, persistent inventory and custom shaders.",
-      tags: ["Godot", "GDScript", "Shaders", "Procedural Generation", "Dialogue System", "Pixel Art"],
-      link: "https://github.com/Marqlo-C/Grocers_Gauntlet--Roguelite_Game",
-      liveLink: "https://generss.itch.io/grocers-gauntlet"
-    },
-    {
-      title: "Toes Down — Multiplayer Study Game",
-      summary: "Led a Google Developer Student Club team building a mobile party game with Next.js 15 and React 19. Wrote custom hooks and native touch-gesture handling with no UI or state libraries, and stopped misfires with a 40px swipe threshold and 800ms debounce.",
-      tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
-      link: "https://github.com/Marqlo-C/toes-down-game",
-      liveLink: "https://toesdown.marqlott.dev/"
     },
     {
       title: "Embergency — Wildfire Response Web App",
       summary: "HackDavis build, since expanded: wildfire warnings for any US address. Plans a road-routed escape that avoids the fire, the wind-driven ember plume and Caltrans closures, sends push alerts for saved places with the app closed, and works offline. Pulls 15+ live sources including NIFC, NASA VIIRS, NWS, FEMA and Medicare hospital data.",
       tags: ["React", "TypeScript", "Leaflet", "Vercel Functions", "Web Push", "PWA", "OSRM", "NASA FIRMS"],
+      media: { kind: "image", src: img("embergency-strip.webp"), alt: "Embergency map: escape route along the coast away from a fire" },
       link: "https://github.com/Marqlo-C/embergency-wildfire-response",
       liveLink: "https://embergency.marqlott.dev/"
+    },
+    {
+      title: "MioCar Web Extension Scripts — Internship · Automation",
+      summary: "Tampermonkey userscripts that automate the share.car admin portal for UC Davis EcoCAR: recurring bookings, MVRCheck license checks, Excel reports and bulk booking edits. Built with the NCST fellowship team.",
+      tags: ["JavaScript", "Tampermonkey", "Automation", "API", "Jupyter Notebook", "Research"],
+      chip: "7 userscripts · share.car + MVRCheck",
+      media: { kind: "inject" },
+      link: "https://github.com/Hummaton/MioCar-WebExtension-Scripts"
+    },
+    {
+      title: "Toes Down — Multiplayer Study Game",
+      summary: "Led a Google Developer Student Club team building a mobile party game with Next.js 15 and React 19. Wrote custom hooks and native touch-gesture handling with no UI or state libraries, and stopped misfires with a 40px swipe threshold and 800ms debounce.",
+      tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
+      media: { kind: "video", src: img("toesdown-countdown.mp4"), poster: img("toesdown-countdown.webp"), alt: "Toes Down countdown: Get ready, 3, 2, 1" },
+      link: "https://github.com/Marqlo-C/toes-down-game",
+      liveLink: "https://toesdown.marqlott.dev/"
+    },
+    {
+      title: "Ms Pac-Man Agent — Reinforcement Learning",
+      summary: "Double DQN that learned Ms. Pac-Man from raw pixels over 2.5M training steps, with a replay buffer, target network and Huber loss. Beat the plain DQN baseline by almost 3×.",
+      tags: ["Python", "PyTorch", "DQN", "Reinforcement Learning", "AI"],
+      chip: "Best game 3,800 · plain DQN 1,320",
+      spark: "0.0,22.8 2.4,22.7 4.9,22.8 7.3,22.6 9.8,22.6 12.2,22.4 14.7,22.3 17.1,21.9 19.6,22.0 22.0,22.1 24.5,21.5 26.9,20.7 29.4,20.6 31.8,21.1 34.3,21.2 36.7,21.3 39.2,21.0 41.6,20.5 44.1,20.2 46.5,19.4 49.0,18.0 51.4,16.9 53.9,16.8 56.3,16.4 58.8,15.7 61.2,15.8 63.7,14.7 66.1,15.0 68.6,15.3 71.0,14.7 73.5,14.0 75.9,11.8 78.4,12.1 80.8,11.9 83.3,10.8 85.7,11.4 88.2,9.9 90.6,10.3 93.1,11.1 95.5,10.8 98.0,5.3 100.4,2.7 102.9,4.5 105.3,11.9 107.8,6.0 110.2,10.7 112.7,10.9 115.1,12.0 117.6,10.2 120.0,9.7",
+      media: { kind: "video", src: img("mspacman-clip.mp4"), poster: img("mspacman-poster.webp"), fit: "contain", pixel: true, alt: "The trained agent playing Ms. Pac-Man" },
+      link: "https://github.com/Marqlo-C/Ms_Pac-Man--Agent"
+    },
+    {
+      title: "Connect 4 Agent — Adversarial Search Engine",
+      summary: "Game engine with minimax, alpha-beta pruning, time-bounded killable worker threads and Monte Carlo rollouts across 4 threads. Cut search complexity by 30% and sped up simulation by 25%.",
+      tags: ["Python", "AI", "Minimax", "Alpha-Beta Pruning", "Monte Carlo", "Concurrency", "Pygame"],
+      media: { kind: "image", src: img("connect4-strip.webp"), alt: "Connect 4 board mid-game against the AI" },
+      demo: "https://connect4.marqlott.dev",
+      link: "https://github.com/Marqlo-C/connect-4-player-agent"
+    },
+    {
+      title: "N-Body Solar System — Numerical Benchmarking",
+      summary: "Controlled benchmarks of Runge-Kutta 4 against Velocity-Verlet for energy drift and orbital decay, checked against real planetary vectors pulled from NASA JPL Horizons. Plotted position error across time-step sizes, sped up pairwise distance calculations with NumPy broadcasting, and wrote up the trade-offs for the team.",
+      tags: ["Python", "NumPy", "Matplotlib", "NASA JPL Horizons", "Numerical Methods"],
+      media: { kind: "video", src: img("nbody-clip.mp4"), poster: img("nbody-poster.webp"), alt: "Two simulated galaxies of 2,000 bodies merging" },
+      demo: "https://nbody.marqlott.dev",
+      link: ""
+    },
+    {
+      title: "Grocer's Gauntlet — Procedural Roguelite Shopping Crawler",
+      summary: "Run-based shopping crawler built in Godot 4. Each trip deeper into the store raises risk and opportunity, with cart selection, procedural aisles, a haggling minigame and custom shaders. I built the Basket of Holding inventory menu.",
+      tags: ["Godot", "GDScript", "Shaders", "Procedural Generation", "Dialogue System", "Pixel Art"],
+      media: { kind: "video", src: img("grocers-inventory.mp4"), poster: img("grocers-inventory.webp"), pixel: true, alt: "Grocer's Gauntlet inventory menu" },
+      link: "https://github.com/Marqlo-C/Grocers_Gauntlet--Roguelite_Game",
+      liveLink: "https://generss.itch.io/grocers-gauntlet"
     },
     {
       title: "Noteworthy — AI Math Notes & Animation Suite",
       summary: "CalHacks build: a React + TypeScript + Vite note app with a Python backend that turns text prompts into 3Blue1Brown-style Manim videos, with LaTeX support and instant previews.",
       tags: ["React", "TypeScript", "Vite", "Python", "Manim", "LaTeX", "AI"],
+      media: { kind: "manim" },
       link: ""
     },
     {
       title: "Aggie-gility — Adaptive Aerodynamics Prototype",
       summary: "Arduino-powered model that adjusts aerodynamic surfaces under braking to increase downforce. I handled programming, sensors and motor control on a UC Davis AvenueE team.",
       tags: ["Arduino", "Embedded", "Hardware", "Sensors"],
+      media: { kind: "aero" },
       link: "https://www.linkedin.com/in/marq-lott/details/projects/#1727734114532"
     },
     {
-      title: "Ms Pac-Man — Agent",
-      summary: "Deep Q-Network (DQN) agent for Ms Pac-Man using reinforcement learning.",
-      tags: ["Python", "Jupyter Notebook", "DQN", "Reinforcement Learning", "AI"],
-      link: "https://github.com/Marqlo-C/MsPacman-Agent"
-    },
-    {
-      title: "Secret Message Encoder",
+      title: "Secret Message Encoder — Probability",
       summary: "Python notebook encoding messages with probability and steganography techniques.",
       tags: ["Python", "Jupyter Notebook", "Probability", "Steganography", "NumPy", "Pandas"],
-      link: "https://github.com/Marqlo-C/Secret-Message-Encoder"
+      media: { kind: "stego" },
+      link: "https://github.com/Marqlo-C/Secret_Message_Encoder"
     }
   ];
 

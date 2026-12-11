@@ -82,6 +82,58 @@
       </article>`;
   }
 
+  // Media strip on grid cards: same height for every card, dimmed until hover.
+  // Real footage where it exists; small labeled illustrations otherwise.
+  const arrow = '<svg class="pm-arrow" aria-hidden="true" viewBox="0 0 12 10"><path d="M0 5h10M6 1l4 4-4 4"/></svg>';
+  const illo = '<span class="pm-illo">illustration</span>';
+  const STRIPS = {
+    sql: () => `<div class="pm-pane pm-row">
+        <div class="pm-col pm-narrow"><span class="pm-label">Ask</span><span class="pm-bubble">Which EVs are out of service right now?</span></div>${arrow}
+        <div class="pm-col"><span class="pm-label">GPT-4 → SQL → Postgres</span>
+          <code class="pm-code">SELECT v.id, v.registration_plate…<br><span>WHERE</span> v.status = 'out_of_service'</code>
+          <div class="pm-chips">${["1042", "1187", "1203"].map((n) => `<span class="pm-result">vehicle ${n} ↗</span>`).join("")}</div></div>${illo}</div>`,
+    inject: () => `<div class="pm-pane pm-row">
+        <div class="pm-form"><b>Service booking · share.car</b><span class="pm-kv pm-dim"><span>Start</span><span>Mon 9:00 AM</span></span>
+          <div class="pm-injected"><span class="pm-kv"><span>Repeat Interval</span><b>Weekly ▾</b></span><span class="pm-kv"><span>Repeat End Date</span><b>Jun 12</b></span></div></div>${arrow}
+        <div class="pm-col"><span class="pm-label">Userscript</span><span class="pm-note">Checks availability, then books every week</span>
+          <div class="pm-bar"><i style="width:58%"></i></div><span class="pm-mono">7 / 12 bookings created</span></div>${illo}</div>`,
+    stego: () => `<div class="pm-pane pm-row">
+        <div class="pm-col"><span class="pm-node pm-msg">MEET AT NOON</span><span class="pm-bits">01001101 01000101 01000101 01010100 00100000 …</span></div>${arrow}
+        <div class="pm-col pm-center"><div class="pm-pixels">${Array.from({ length: 40 }, (_, i) => {
+          const g = 38 + ((i * 37) % 5) * 9;
+          return [3, 7, 12, 18, 21, 26, 33, 37].includes(i) ? '<i class="bit"></i>' : `<i style="background:rgb(${g},${g - 3},${g - 8})"></i>`;
+        }).join("")}</div><span class="pm-label">hidden in pixels</span></div></div>`,
+    manim: () => `<div class="pm-pane pm-row">
+        <div class="pm-col"><span class="pm-label">Prompt</span><span class="pm-node">Show the derivative of x² as a tangent line</span></div>${arrow}
+        <div class="pm-plot"><svg viewBox="0 0 168 100" role="img" aria-label="Illustration: parabola y equals x squared with a tangent line">
+          <path d="M14 84H156M84 92V10" stroke="#3a3630"/><path d="M34 14 Q84 154 134 14" fill="none" stroke="var(--accent)" stroke-width="2"/>
+          <path d="M99 87 L135 20" stroke="#e8c26a" stroke-width="1.6"/><circle cx="117" cy="53.5" r="3.5" fill="#e8c26a"/>
+          <text x="12" y="20" fill="var(--ink-2)" font-size="11" font-family="Spectral, Georgia, serif" font-style="italic">f′(x) = 2x</text></svg>${illo}</div></div>`,
+    aero: () => `<div class="pm-pane pm-row">
+        <svg class="pm-car" viewBox="0 0 230 100" role="img" aria-label="Illustration: model car whose rear wing tilts up under braking">
+          <path d="M6 82H224" stroke="#3a3630"/>
+          <path d="M24 68 L34 52 Q44 44 70 42 L104 30 Q120 25 140 28 L168 40 Q196 44 204 56 L206 68 Z" fill="var(--card-2)" stroke="#5a554d" stroke-width="1.4"/>
+          <path d="M108 33 L138 31 L156 41 L104 42 Z" fill="var(--card)" stroke="#5a554d"/>
+          <circle cx="62" cy="70" r="11" fill="var(--card)" stroke="var(--ink-3)" stroke-width="2"/><circle cx="174" cy="70" r="11" fill="var(--card)" stroke="var(--ink-3)" stroke-width="2"/>
+          <path d="M196 44 L198 34" stroke="#5a554d" stroke-width="1.6"/><path class="pm-flap" d="M186 30 L214 30" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M10 54h10M6 60h14M12 66h8" stroke="var(--ink-4)" stroke-width="1.2" stroke-linecap="round"/></svg>
+        <div class="pm-col"><span class="pm-label">On braking</span>
+          <div class="pm-chips">${["sensor", "Arduino", "servo"].map((t, i) => `${i ? '<span class="pm-dimtext">→</span>' : ""}<span class="pm-node pm-small">${t}</span>`).join("")}</div>
+          <span class="pm-note">Wing tilts for more downforce</span></div>${illo}</div>`
+  };
+  function mediaStrip(p) {
+    const m = p.media; if (!m) return "";
+    const cls = `pm-shot${m.pixel ? " pm-px" : ""}${m.fit === "contain" ? " pm-contain" : ""}`;
+    const body = m.kind === "image"
+      ? `<img class="${cls}" src="${esc(m.src)}" alt="${esc(m.alt || "")}" loading="lazy" decoding="async">`
+      : m.kind === "video"
+      ? `<video class="${cls}" src="${esc(m.src)}" poster="${esc(m.poster)}" muted loop playsinline preload="none" aria-label="${esc(m.alt || "")}"></video>`
+      : (STRIPS[m.kind] || (() => ""))();
+    return `<div class="pm-strip${m.fit === "contain" ? " pm-black" : ""}">${body}</div>`;
+  }
+  const extras = (p) => p.chip || p.spark ? `<div class="pm-meta">${p.chip ? `<span class="pm-chip">${esc(p.chip)}</span>` : ""}${p.spark
+    ? `<span class="pm-spark"><svg viewBox="0 0 120 26" role="img" aria-label="Average reward climbing over 2.5 million training steps"><polyline points="${esc(p.spark)}"/></svg>learning</span>` : ""}</div>` : "";
+
   function projectCard(p) {
     const [name, sub] = p.title.split(/\s+[—|]\s+/);
     const links = linkRow(p);
@@ -89,9 +141,11 @@
         <article class="window project reveal">
           <div class="window-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title">${esc(slug(p.link, p.title))}</span>
             ${p.link ? "" : '<span class="window-badge">private</span>'}</div>
+          ${mediaStrip(p)}
           <div class="window-body window-pad">
             <div class="eyebrow accent">${esc(sub || p.tags[0])}</div>
             <h3>${esc(name)}</h3>
+            ${extras(p)}
             <p>${esc(p.summary)}</p>
             <div class="tags">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
             ${links ? `<div class="links">${links}</div>` : ""}
@@ -138,10 +192,23 @@
     });
   }
 
+  // Clips play only while the card is hovered or focused, then rewind. No playback for reduced motion.
+  function wireClips(root) {
+    if (reduce) return;
+    root.querySelectorAll(".project").forEach((card) => {
+      const v = card.querySelector("video"); if (!v) return;
+      const play = () => { v.preload = "auto"; v.play().catch(() => {}); };
+      const stop = () => { v.pause(); v.currentTime = 0; };
+      card.addEventListener("pointerenter", play); card.addEventListener("pointerleave", stop);
+      card.addEventListener("focusin", play); card.addEventListener("focusout", (e) => { if (!card.contains(e.relatedTarget)) stop(); });
+    });
+  }
+
   function renderProjects() {
     const list = showAll ? rest : rest.slice(0, 4);
     grid.innerHTML = list.map(projectCard).join("");
     observe(grid);
+    wireClips(grid);
     toggle.textContent = showAll ? "Show fewer" : `View ${rest.length} more projects`;
     toggle.setAttribute("aria-expanded", showAll);
   }
