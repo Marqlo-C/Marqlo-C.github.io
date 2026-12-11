@@ -85,7 +85,7 @@
       title: "Embergency — Wildfire Response Web App",
       summary: "HackDavis build, since expanded: wildfire warnings for any US address. Plans a road-routed escape that avoids the fire, the wind-driven ember plume and Caltrans closures, sends push alerts for saved places with the app closed, and works offline. Pulls 15+ live sources including NIFC, NASA VIIRS, NWS, FEMA and Medicare hospital data.",
       tags: ["React", "TypeScript", "Leaflet", "Vercel Functions", "Web Push", "PWA", "OSRM", "NASA FIRMS"],
-      media: { kind: "image", src: img("embergency-strip.webp"), alt: "Embergency map: escape route along the coast away from a fire" },
+      media: { kind: "video", src: img("embergency-clip.mp4"), poster: img("embergency-poster.webp"), alt: "Embergency map: animated escape route up the Big Sur coast" },
       link: "https://github.com/Marqlo-C/embergency-wildfire-response",
       liveLink: "https://embergency.marqlott.dev/"
     },
