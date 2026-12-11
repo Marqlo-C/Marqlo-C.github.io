@@ -118,7 +118,7 @@
       title: "Connect 4 Agent — Adversarial Search Engine",
       summary: "Game engine with minimax, alpha-beta pruning, time-bounded killable worker threads and Monte Carlo rollouts across 4 threads. Cut search complexity by 30% and sped up simulation by 25%.",
       tags: ["Python", "AI", "Minimax", "Alpha-Beta Pruning", "Monte Carlo", "Concurrency", "Pygame"],
-      media: { kind: "image", src: img("connect4-strip.webp"), alt: "Connect 4 board mid-game against the AI" },
+      media: { kind: "video", src: img("connect4-clip.mp4"), poster: img("connect4-poster.webp"), alt: "AI vs AI Connect 4: the board and move log as Alpha-Beta wins" },
       demo: "https://connect4.marqlott.dev",
       link: "https://github.com/Marqlo-C/connect-4-player-agent"
     },
